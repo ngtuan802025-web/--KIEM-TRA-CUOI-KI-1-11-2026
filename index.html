@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TRƯỜNG THPT ĐOÀN THỊ ĐIỂM - Đại Điền - Vĩnh Long | Luyện Tập Hóa Học 11</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1d6fb8;
+      --secondary: #0f766e;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 15px 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .school-title h1 { margin: 0; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    .school-title p { margin: 2px 0 0; font-size: 0.88rem; opacity: 0.92; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-light { background: #e2e8f0; color: var(--text); }
+
+    input, select, textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 100%;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(29, 111, 184, 0.15);
+    }
+
+    .container { max-width: 1100px; margin: 22px auto; padding: 0 16px 60px; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box .val { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.84rem; color: var(--muted); }
+
+    .exam-status-bar {
+      background: #fff;
+      border-bottom: 3px solid var(--primary);
+      padding: 12px 18px;
+      position: sticky;
+      top: 70px;
+      z-index: 90;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+    }
+    .timer {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--danger);
+      background: #fef2f2;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+    }
+
+    .part-header {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 24px 0 16px;
+    }
+    .part-header h2 { margin: 0; font-size: 1.12rem; color: var(--primary); }
+    .part-header p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+    .question-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-weight: 700; margin-bottom: 10px; font-size: 1.01rem; }
+    .q-source {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-left: 6px;
+    }
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; margin-top: 10px; }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-label:hover { background: #f8fafc; border-color: var(--primary-light); }
+    .opt-label input[type="radio"] { width: auto; margin-top: 4px; }
+
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .tf-table th, .tf-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+    .tf-table th { background: #f1f5f9; text-align: center; }
+    .tf-cell { text-align: center !important; width: 70px; }
+    .tf-cell input { width: 18px; height: 18px; cursor: pointer; }
+
+    .short-ans-wrap { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .short-ans-input { max-width: 240px; font-weight: 700; font-size: 1.05rem; border: 2px solid var(--primary-light); }
+
+    .correct-ans { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d; }
+    .wrong-ans { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d; }
+    .explanation {
+      margin-top: 12px;
+      padding: 12px;
+      background: #fffbeb;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; justify-content: center; align-items: center; z-index: 999; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 12px; max-width: 860px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+    .hidden { display: none !important; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+
+    sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.5em; }
+    sub { bottom: -0.25em; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <div class="school-title">
+      <h1>TRƯỜNG THPT ĐOÀN THỊ ĐIỂM - Đại Điền - Vĩnh Long</h1>
+      <p>Hệ thống Luyện tập &amp; Kiểm tra Định kỳ Trực tuyến Môn Hóa Học Lớp 11</p>
+    </div>
+    <div class="header-controls">
+      <button id="btnMusicToggle" class="btn-outline" onclick="toggleGuitarMusic()">🎸 Nhạc Guitar: Tắt</button>
+      <button class="btn-outline" onclick="openHistoryModal()">📜 Lịch sử làm bài</button>
+      <button class="btn-warning" onclick="openTeacherModal()">⚙️ Setting (Giáo viên)</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div id="setupScreen" class="card">
+    <h2 style="margin-top:0; color:var(--primary);">Thông tin Thí sinh &amp; Chọn Đề Luyện Tập</h2>
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="stat-box">
+        <div class="val" id="avgScoreDisplay">0.00</div>
+        <div class="lbl">Điểm trung bình tích lũy (<span id="attemptCountDisplay">0</span> lần làm)</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">50 Phút</div>
+        <div class="lbl">Thời gian làm bài (36 câu / 3 phần)</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="currentSongName">Guitar Acoustic #1</div>
+        <div class="lbl">Nhạc nền thư giãn theo từng đề</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label><strong>Họ và tên học sinh (*):</strong></label>
+        <input type="text" id="stuName" placeholder="Nhập họ và tên đầy đủ..." />
+      </div>
+      <div>
+        <label><strong>Mã học sinh (*):</strong></label>
+        <input type="text" id="stuId" placeholder="Ví dụ: HS11001..." />
+      </div>
+      <div>
+        <label><strong>Lớp (*):</strong></label>
+        <input type="text" id="stuClass" placeholder="Ví dụ: 11A1..." />
+      </div>
+      <div>
+        <label><strong>Chọn Đề Kiểm Tra (Bộ 10 đề chuẩn cấu trúc):</strong></label>
+        <select id="examSelect" onchange="onSelectExamChange()">
+          <option value="0">Đề số 01 - Nhạc nền: Giai điệu Đồng Quê (C Major)</option>
+          <option value="1">Đề số 02 - Nhạc nền: Chiều Thu Đại Điền (A Minor)</option>
+          <option value="2">Đề số 03 - Nhạc nền: Nắng Sân Trường (G Major)</option>
+          <option value="3">Đề số 04 - Nhạc nền: Dòng Sông Cổ Chiên (E Minor)</option>
+          <option value="4">Đề số 05 - Nhạc nền: Khúc Hát Tuổi Học Trò (D Major)</option>
+          <option value="5">Đề số 06 - Nhạc nền: Kỷ Niệm Mùa Thi (F Major)</option>
+          <option value="6">Đề số 07 - Nhạc nền: Đêm Trăng Vĩnh Long (D Minor)</option>
+          <option value="7">Đề số 08 - Nhạc nền: Khát Vọng Xanh (C - Am - F - G)</option>
+          <option value="8">Đề số 09 - Nhạc nền: Gió Mát Đại Điền (Em - C - G - D)</option>
+          <option value="9">Đề số 10 - Nhạc nền: Khúc Khải Hoàn (G - D - Em - C)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="background:#fef2f2; border:1px solid #fecaca; padding:14px; border-radius:8px; margin-top:18px; font-size:0.9rem; color:#991b1b;">
+      <strong>⚠️ QUY CHẾ GIÁM SÁT PHÒNG THI TRỰC TUYẾN NGHIÊM NGẶT:</strong>
+      <ul style="margin:6px 0 0; padding-left:20px;">
+        <li>Chế độ giám sát <strong>chỉ bật khi học sinh nhấp chọn nút "Bắt đầu làm bài"</strong> (ở bước chọn đề chưa kích hoạt giám sát).</li>
+        <li><strong>Cấm tuyệt đối:</strong> Thoát màn hình, chuyển tab tra cứu đáp án, chia đôi màn hình trên mọi thiết bị, mở bong bóng chat trên điện thoại hoặc truy cập ChatGPT, Gemini... tích hợp sẵn.</li>
+        <li>Nếu vi phạm trong lúc làm bài, hệ thống sẽ <strong>tự động nộp bài và tính điểm</strong> như một lần làm bài.</li>
+        <li>Khi làm bài trên điện thoại, học sinh được phép sử dụng bàn phím điện thoại để nhập câu trả lời ngắn (Phần III).</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="btn-success" style="font-size:1.05rem; padding:12px 24px;" onclick="startExam()">🚀 Bắt đầu làm bài (50 phút)</button>
+    </div>
+  </div>
+
+  <div id="examScreen" class="hidden">
+    <div class="exam-status-bar">
+      <div>
+        <strong id="examHeaderInfo" style="color:var(--primary); font-size:1.05rem;">Đề số 01</strong><br/>
+        <span id="studentHeaderInfo" style="font-size:0.88rem; color:var(--muted);">Thí sinh: ...</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="badge badge-warn" id="antiCheatBadge">🛡️ Đang giám sát màn hình</span>
+        <div class="timer" id="timerDisplay">50:00</div>
+        <button class="btn-primary" id="btnSubmitExam" onclick="confirmSubmitExam()">📩 Nộp bài</button>
+      </div>
+    </div>
+
+    <div id="resultBanner" class="card hidden" style="border:2px solid var(--success); background:#f0fdf4;">
+      <h2 style="margin-top:0; color:var(--success);">🎉 KẾT QUẢ BÀI LÀM</h2>
+      <p id="violationNote" style="color:var(--danger); font-weight:700;"></p>
+      <div class="grid-3" style="margin:14px 0;">
+        <div class="stat-box">
+          <div class="val" id="resTotalScore" style="color:var(--success);">0.00 / 10</div>
+          <div class="lbl">Tổng điểm đề này</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="resDetailScore">P1: 0 | P2: 0 | P3: 0</div>
+          <div class="lbl">Điểm chi tiết từng phần</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="resNewAvg">0.00</div>
+          <div class="lbl">Điểm trung bình mới của bạn</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="nextExam()">➡️ Làm đề tiếp theo</button>
+        <button class="btn-light" onclick="returnToSetup()">🏠 Về trang chọn đề</button>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+  </div>
+</div>
+
+<!-- MODAL LỊCH SỬ -->
+<div id="historyModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+      <h3 style="margin:0; color:var(--primary);">📜 Lịch sử làm bài &amp; Điểm trung bình</h3>
+      <button class="btn-light" onclick="closeModal('historyModal')">✖ Đóng</button>
+    </div>
+    <div id="historyContent" style="margin-top:16px;"></div>
+  </div>
+</div>
+
+<!-- MODAL SETTING GIÁO VIÊN -->
+<div id="teacherModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+      <h3 style="margin:0; color:var(--primary);">⚙️ Setting Giáo viên - Mã PIN &amp; Chỉnh sửa Đề</h3>
+      <button class="btn-light" onclick="closeModal('teacherModal')">✖ Đóng</button>
+    </div>
+
+    <div id="teacherLoginBox" style="margin-top:16px;">
+      <p>Nhập mã PIN giáo viên (Mặc định ban đầu: <strong>123456</strong>):</p>
+      <div style="display:flex; gap:10px; max-width:400px;">
+        <input type="password" id="pinInput" placeholder="Nhập mã PIN..." />
+        <button class="btn-primary" onclick="verifyTeacherPin()">Xác nhận</button>
+      </div>
+    </div>
+
+    <div id="teacherPanelBox" class="hidden" style="margin-top:16px;">
+      <div class="card" style="background:#f8fafc; padding:14px;">
+        <h4 style="margin:0 0 8px;">🔑 Đổi mã PIN giáo viên</h4>
+        <div style="display:flex; gap:10px; max-width:450px;">
+          <input type="password" id="newPinInput" placeholder="Nhập mã PIN mới (tối thiểu 4 ký tự)..." />
+          <button class="btn-warning" onclick="changeTeacherPin()">Lưu PIN mới</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px;">
+        <h4 style="margin:0 0 10px;">📝 Chỉnh sửa nội dung câu hỏi từng đề</h4>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div>
+            <label>Chọn Đề:</label>
+            <select id="editExamIdx" onchange="loadQuestionToEditor()">
+              <option value="0">Đề số 01</option><option value="1">Đề số 02</option>
+              <option value="2">Đề số 03</option><option value="3">Đề số 04</option>
+              <option value="4">Đề số 05</option><option value="5">Đề số 06</option>
+              <option value="6">Đề số 07</option><option value="7">Đề số 08</option>
+              <option value="8">Đề số 09</option><option value="9">Đề số 10</option>
+            </select>
+          </div>
+          <div>
+            <label>Chọn Phần:</label>
+            <select id="editPartIdx" onchange="loadQuestionToEditor()">
+              <option value="p1">Phần I (24 câu TN)</option>
+              <option value="p2">Phần II (4 câu Đ/S)</option>
+              <option value="p3">Phần III (8 câu TLN)</option>
+            </select>
+          </div>
+          <div>
+            <label>Chọn Câu số:</label>
+            <select id="editQIdx" onchange="loadQuestionToEditor()"></select>
+          </div>
+        </div>
+        <div id="editorFields"></div>
+        <div style="margin-top:12px; display:flex; gap:10px;">
+          <button class="btn-success" onclick="saveEditedQuestion()">💾 Lưu chỉnh sửa câu hỏi</button>
+          <button class="btn-danger" onclick="resetAllCustomExams()">🔄 Khôi phục đề gốc</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 1. NHẠC NỀN GUITAR ACOUSTIC (10 BÀI KHÁC NHAU CHO 10 ĐỀ) */
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteStep = 0;
+
+const GUITAR_TRACKS = [
+  { name: "Guitar Acoustic #1 - Giai điệu Đồng Quê (C Major)", tempo: 420, notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 440.00, 349.23] },
+  { name: "Guitar Acoustic #2 - Chiều Thu Đại Điền (A Minor)", tempo: 450, notes: [220.00, 261.63, 329.63, 440.00, 329.63, 261.63, 196.00, 246.94, 293.66, 392.00, 293.66, 246.94] },
+  { name: "Guitar Acoustic #3 - Nắng Sân Trường (G Major)", tempo: 400, notes: [196.00, 246.94, 293.66, 392.00, 493.88, 392.00, 220.00, 261.63, 329.63, 392.00, 329.63, 261.63] },
+  { name: "Guitar Acoustic #4 - Dòng Sông Cổ Chiên (E Minor)", tempo: 460, notes: [164.81, 246.94, 329.63, 392.00, 493.88, 392.00, 174.61, 220.00, 261.63, 349.23, 261.63, 220.00] },
+  { name: "Guitar Acoustic #5 - Khúc Hát Tuổi Học Trò (D Major)", tempo: 410, notes: [293.66, 369.99, 440.00, 587.33, 440.00, 369.99, 246.94, 293.66, 369.99, 493.88, 369.99, 293.66] },
+  { name: "Guitar Acoustic #6 - Kỷ Niệm Mùa Thi (F Major)", tempo: 440, notes: [174.61, 220.00, 261.63, 349.23, 440.00, 349.23, 196.00, 246.94, 293.66, 392.00, 293.66, 246.94] },
+  { name: "Guitar Acoustic #7 - Đêm Trăng Vĩnh Long (D Minor)", tempo: 470, notes: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23, 220.00, 261.63, 329.63, 440.00, 329.63, 261.63] },
+  { name: "Guitar Acoustic #8 - Khát Vọng Xanh (C - Am - F - G)", tempo: 415, notes: [261.63, 392.00, 493.88, 523.25, 220.00, 329.63, 440.00, 493.88, 174.61, 261.63, 349.23, 392.00] },
+  { name: "Guitar Acoustic #9 - Gió Mát Đại Điền (Em - C - G - D)", tempo: 430, notes: [329.63, 392.00, 493.88, 659.25, 261.63, 329.63, 392.00, 523.25, 196.00, 293.66, 392.00, 493.88] },
+  { name: "Guitar Acoustic #10 - Khúc Khải Hoàn (G - D - Em - C)", tempo: 395, notes: [392.00, 493.88, 587.33, 783.99, 293.66, 440.00, 587.33, 659.25, 329.63, 493.88, 659.25, 783.99] }
+];
+
+function playPluckedGuitarNote(freq) {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, now);
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(freq * 2, now);
+
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(1400, now);
+  filter.frequency.exponentialRampToValueAtTime(320, now + 1.4);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.6);
+
+  osc.connect(filter);
+  osc2.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(now);
+  osc2.start(now);
+  osc.stop(now + 1.65);
+  osc2.stop(now + 1.65);
+}
+
+function startGuitarTrack(examIdx) {
+  stopGuitarTrack();
+  const track = GUITAR_TRACKS[examIdx % 10];
+  noteStep = 0;
+  musicPlaying = true;
+  document.getElementById('btnMusicToggle').innerText = '🎸 Nhạc Guitar: Đang phát';
+  playPluckedGuitarNote(track.notes[0]);
+  musicTimer = setInterval(() => {
+    if (!musicPlaying) return;
+    noteStep = (noteStep + 1) % track.notes.length;
+    playPluckedGuitarNote(track.notes[noteStep]);
+  }, track.tempo);
+}
+
+function stopGuitarTrack() {
+  musicPlaying = false;
+  if (musicTimer) clearInterval(musicTimer);
+  document.getElementById('btnMusicToggle').innerText = '🎸 Nhạc Guitar: Tắt';
+}
+
+function toggleGuitarMusic() {
+  const idx = parseInt(document.getElementById('examSelect').value || '0', 10);
+  if (musicPlaying) stopGuitarTrack();
+  else startGuitarTrack(idx);
+}
+
+function onSelectExamChange() {
+  const idx = parseInt(document.getElementById('examSelect').value || '0', 10);
+  document.getElementById('currentSongName').innerText = GUITAR_TRACKS[idx].name.split(' - ')[0];
+  if (musicPlaying) startGuitarTrack(idx);
+}
+
+/* 2. NGÂN HÀNG CÂU HỎI TỪ TÀI LIỆU 1 & NGUỒN MỞ RỘNG THEO MA TRẬN */
+const RAW_BANK = {
+  p1_b1: [
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 1", q: "Phản ứng thuận nghịch là phản ứng", opts: ["trong cùng điều kiện, phản ứng xảy ra theo hai chiều trái ngược nhau.", "có phương trình hoá học được biểu diễn bằng mũi tên một chiều.", "chỉ xảy ra theo một chiều nhất định.", "xảy ra giữa hai chất khí."], ans: 0, exp: "Phản ứng thuận nghịch xảy ra đồng thời theo hai chiều ngược nhau trong cùng điều kiện." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 2", q: "Tại nhiệt độ không đổi, ở trạng thái cân bằng,", opts: ["thành phần của các chất trong hỗn hợp phản ứng không thay đổi.", "thành phần của các chất trong hỗn hợp phản ứng vẫn liên tục thay đổi.", "phản ứng hoá học không xảy ra.", "tốc độ phản ứng hoá học xảy ra chậm dần."], ans: 0, exp: "Ở trạng thái cân bằng, tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch nên nồng độ/thành phần các chất giữ nguyên." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 3", q: "Điền cụm từ thích hợp: “Cân bằng hóa học là trạng thái của phản ứng thuận nghịch khi tốc độ phản ứng thuận ... tốc độ phản ứng nghịch”.", opts: ["lớn hơn", "bằng", "nhỏ hơn", "khác"], ans: 1, exp: "Cân bằng hóa học đạt được khi v<sub>thuận</sub> = v<sub>nghịch</sub>." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 4", q: "Biểu thức tính hằng số cân bằng (K<sub>C</sub>) của phản ứng tổng quát: aA + bB ⇌ cC + dD (các chất đều ở thể khí) là", opts: ["K<sub>C</sub> = ([A].[B]) / ([C].[D])", "K<sub>C</sub> = ([A]<sup>a</sup>.[B]<sup>b</sup>) / ([C]<sup>c</sup>.[D]<sup>d</sup>)", "K<sub>C</sub> = ([C]<sup>c</sup>.[D]<sup>d</sup>) / ([A]<sup>a</sup>.[B]<sup>b</sup>)", "K<sub>C</sub> = ([C].[D]) / ([A].[B])"], ans: 2, exp: "K<sub>C</sub> = ([C]<sup>c</sup>.[D]<sup>d</sup>) / ([A]<sup>a</sup>.[B]<sup>b</sup>)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 5", q: "Cho phản ứng hoá học sau: H<sub>2</sub>(g) + Br<sub>2</sub>(g) ⇌ 2HBr(g). Biểu thức hằng số cân bằng (K<sub>C</sub>) của phản ứng trên là", opts: ["K<sub>C</sub> = 2[HBr] / ([Br<sub>2</sub>][H<sub>2</sub>])", "K<sub>C</sub> = [HBr]<sup>2</sup> / ([H<sub>2</sub>][Br<sub>2</sub>])", "K<sub>C</sub> = ([H<sub>2</sub>][Br<sub>2</sub>]) / [HBr]<sup>2</sup>", "K<sub>C</sub> = ([H<sub>2</sub>][Br<sub>2</sub>]) / (2[HBr])"], ans: 1, exp: "Hệ số của HBr là 2 nên trên tử số là [HBr]<sup>2</sup>." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 6", q: "Phản ứng nào sau đây là phản ứng thuận nghịch?", opts: ["2KClO<sub>3</sub> → 2KCl + 3O<sub>2</sub>", "N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2NO(g)", "CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O", "Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>"], ans: 1, exp: "Phản ứng giữa N<sub>2</sub> và O<sub>2</sub> ở nhiệt độ cao/tia lửa điện là phản ứng thuận nghịch." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 7", q: "Cân bằng hoá học là cân bằng động, do khi ở trạng thái cân bằng", opts: ["phản ứng thuận và phản ứng nghịch vẫn xảy ra với tốc độ bằng nhau.", "phản ứng nghịch dừng lại nhưng phản ứng thuận vẫn xảy ra.", "phản ứng thuận và phản ứng nghịch đều dừng lại.", "phản ứng thuận dừng lại nhưng phản ứng nghịch vẫn xảy ra."], ans: 0, exp: "Cân bằng động nghĩa là hai chiều phản ứng vẫn tiếp diễn với tốc độ bằng nhau." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 8", q: "Hằng số cân bằng K<sub>C</sub> của một phản ứng thuận nghịch phụ thuộc vào yếu tố nào sau đây?", opts: ["Nồng độ.", "Nhiệt độ.", "Áp suất.", "Chất xúc tác."], ans: 1, exp: "K<sub>C</sub> của một phản ứng thuận nghịch chỉ phụ thuộc vào nhiệt độ." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 9", q: "Cho cân bằng hoá học: PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g); Δ<sub>r</sub>H°<sub>298</sub> &gt; 0. Cân bằng chuyển dịch theo chiều thuận khi", opts: ["thêm PCl<sub>3</sub> vào hệ phản ứng.", "tăng áp suất của hệ phản ứng.", "tăng nhiệt độ của hệ phản ứng.", "thêm Cl<sub>2</sub> vào hệ phản ứng."], ans: 2, exp: "Δ<sub>r</sub>H°<sub>298</sub> &gt; 0 (chiều thuận thu nhiệt), tăng nhiệt độ cân bằng chuyển dịch theo chiều thuận." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 11", q: "Cho phản ứng: Fe<sub>2</sub>O<sub>3</sub>(s) + 3CO(g) ⇌ 2Fe(s) + 3CO<sub>2</sub>(g). Khi tăng áp suất của phản ứng này thì", opts: ["cân bằng chuyển dịch theo chiều thuận.", "cân bằng không bị chuyển dịch.", "cân bằng chuyển dịch theo chiều nghịch.", "phản ứng dừng lại."], ans: 1, exp: "Tổng số mol khí hai vế đều bằng 3 nên áp suất không làm chuyển dịch cân bằng." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 12", q: "Cho các cân bằng khí sau: (1) 2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub>; (2) N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>; (3) CO<sub>2</sub> + H<sub>2</sub> ⇌ CO + H<sub>2</sub>O; (4) 2HI ⇌ H<sub>2</sub> + I<sub>2</sub>. Nhóm các cân bằng đều không bị chuyển dịch khi thay đổi áp suất là", opts: ["(1) và (2).", "(1) và (3).", "(3) và (4).", "(2) và (4)."], ans: 2, exp: "Ở (3) và (4), số mol khí trước và sau phản ứng bằng nhau (2 mol = 2 mol)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 13", q: "Trong phản ứng tổng hợp ammonia: N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g), Δ<sub>r</sub>H &lt; 0. Để tăng hiệu suất phản ứng tổng hợp phải", opts: ["giảm nhiệt độ và giảm áp suất.", "tăng nhiệt độ và tăng áp suất.", "tăng nhiệt độ và giảm áp suất.", "giảm nhiệt độ vừa phải và tăng áp suất."], ans: 3, exp: "Chiều thuận tỏa nhiệt và giảm số mol khí nên cần giảm nhiệt độ vừa phải và tăng áp suất." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 14", q: "Cho phản ứng ở trạng thái cân bằng: H<sub>2</sub>(g) + F<sub>2</sub>(g) ⇌ 2HF(g), ΔH &lt; 0. Sự biến đổi nào sau đây không làm chuyển dịch cân bằng hoá học?", opts: ["Thay đổi áp suất.", "Thay đổi nhiệt độ.", "Thay đổi nồng độ khí H<sub>2</sub> hoặc F<sub>2</sub>.", "Thay đổi nồng độ khí HF."], ans: 0, exp: "Số mol khí hai vế bằng nhau nên thay đổi áp suất không làm chuyển dịch cân bằng." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 15", q: "Cho phản ứng: 2NaHCO<sub>3</sub>(s) ⇌ Na<sub>2</sub>CO<sub>3</sub>(s) + CO<sub>2</sub>(g) + H<sub>2</sub>O(g), ΔH = 129 kJ. Phản ứng xảy ra theo chiều nghịch khi", opts: ["giảm nhiệt độ.", "tăng nhiệt độ.", "giảm áp suất.", "tăng nhiệt độ và giảm áp suất."], ans: 0, exp: "Chiều thuận thu nhiệt nên chiều nghịch tỏa nhiệt; giảm nhiệt độ làm cân bằng dịch chuyển theo chiều nghịch." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 16", q: "Cho cân bằng: A(g) + B(g) ⇌ C(g) + D(g). Ở nhiệt độ và áp suất không đổi, nguyên nhân nào sau đây làm nồng độ khí D tăng?", opts: ["Sự tăng nồng độ khí C.", "Sự giảm nồng độ khí A.", "Sự giảm nồng độ khí B.", "Sự giảm nồng độ khí C."], ans: 3, exp: "Giảm nồng độ sản phẩm C làm cân bằng chuyển dịch theo chiều thuận, tạo thêm C và D." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 22", q: "Cho phản ứng: 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2SO<sub>3</sub>(g), ΔH &lt; 0. Các cách làm: (1) thay O<sub>2</sub> không khí bằng O<sub>2</sub> tinh khiết; (2) thêm xúc tác V<sub>2</sub>O<sub>5</sub>; (3) tăng áp suất hệ; (4) tăng nhiệt độ hệ; (5) thêm SO<sub>2</sub>. Các cách tăng hiệu suất tổng hợp SO<sub>3</sub> là", opts: ["(1), (3), (5).", "(1), (2), (3).", "(1), (3), (4).", "(2), (3), (4)."], ans: 0, exp: "Tăng nồng độ chất tham gia (1, 5) và tăng áp suất (3) làm cân bằng dịch chuyển sang phải." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 23", q: "Cho cân bằng (trong bình kín): CO(g) + H<sub>2</sub>O(g) ⇌ CO<sub>2</sub>(g) + H<sub>2</sub>(g), ΔH &lt; 0. Dãy gồm các yếu tố đều làm chuyển dịch cân bằng là", opts: ["tăng nhiệt độ, tăng áp suất chung, dùng xúc tác.", "tăng nhiệt độ, thêm hơi nước, thêm H<sub>2</sub>.", "thêm hơi nước, tăng áp suất chung, dùng xúc tác.", "tăng nhiệt độ, thêm hơi nước, tăng áp suất chung."], ans: 1, exp: "Áp suất và xúc tác không làm chuyển dịch cân bằng này." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Chất xúc tác có vai trò nào đối với phản ứng thuận nghịch ở trạng thái cân bằng?", opts: ["Làm tăng nồng độ chất sản phẩm.", "Làm cân bằng chuyển dịch theo chiều thuận.", "Làm tăng tốc độ phản ứng thuận và nghịch như nhau, không làm chuyển dịch cân bằng.", "Làm tăng hằng số cân bằng K<sub>C</sub>."], ans: 2, exp: "Chất xúc tác không làm chuyển dịch cân bằng hóa học." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Theo nguyên lí Le Chatelier, khi tăng nhiệt độ của một hệ cân bằng thì cân bằng chuyển dịch theo chiều", opts: ["phản ứng tỏa nhiệt.", "phản ứng thu nhiệt.", "làm tăng số mol khí.", "làm giảm số mol khí."], ans: 1, exp: "Tăng nhiệt độ làm cân bằng dịch chuyển theo chiều phản ứng thu nhiệt." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Đối với cân bằng có chất rắn tham gia, khi tính hằng số cân bằng K<sub>C</sub> thì nồng độ chất rắn được", opts: ["nhân với thể tích bình.", "coi là hằng số và không xuất hiện trong biểu thức K<sub>C</sub>.", "bình phương lên.", "chia cho áp suất riêng phần."], ans: 1, exp: "Nồng độ chất rắn nguyên chất không đổi nên không đưa vào biểu thức K<sub>C</sub>." }
+  ],
+  p1_b2: [
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 3", q: "Vì sao dung dịch của các muối, acid, base dẫn điện?", opts: ["Do có sự di chuyển của electron tạo thành dòng electron.", "Do phân tử của chúng dẫn được điện.", "Do các ion hợp phần có khả năng dẫn điện.", "Do muối, acid, base có khả năng phân li ra ion trong dung dịch."], ans: 3, exp: "Chất điện li phân li ra ion trong dung dịch giúp dẫn điện." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 4", q: "Phản ứng trao đổi ion trong dung dịch các chất điện li xảy ra khi", opts: ["chất phản ứng là các chất điện li mạnh.", "sản phẩm tạo thành có chất kết tủa hoặc chất bay hơi hoặc chất điện li yếu.", "chất phản ứng là các chất dễ tan.", "chất phản ứng là muối và acid."], ans: 1, exp: "Điều kiện xảy ra phản ứng trao đổi ion là tạo kết tủa, chất khí hoặc chất điện li yếu." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 5", q: "Cho phương trình phân tử: Na<sub>2</sub>CO<sub>3</sub> + 2HCl → 2NaCl + CO<sub>2</sub> + H<sub>2</sub>O. Phương trình ion thu gọn của phản ứng trên là", opts: ["Na<sup>+</sup> + Cl<sup>-</sup> → NaCl", "2H<sup>+</sup> + CO<sub>3</sub><sup>2-</sup> → CO<sub>2</sub> + H<sub>2</sub>O", "HCl + CO<sub>3</sub><sup>2-</sup> → HCO<sub>3</sub><sup>-</sup>", "Na<sub>2</sub>CO<sub>3</sub> + 2H<sup>+</sup> → 2Na<sup>+</sup> + CO<sub>2</sub> + H<sub>2</sub>O"], ans: 1, exp: "2H<sup>+</sup> + CO<sub>3</sub><sup>2-</sup> → CO<sub>2</sub>↑ + H<sub>2</sub>O." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 8", q: "Cho phản ứng: H<sub>2</sub>SO<sub>4</sub>(aq) + H<sub>2</sub>O → HSO<sub>4</sub><sup>-</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq). Cặp acid - base liên hợp trong phản ứng trên là", opts: ["H<sub>2</sub>SO<sub>4</sub> và HSO<sub>4</sub><sup>-</sup>; H<sub>3</sub>O<sup>+</sup> và H<sub>2</sub>O.", "H<sub>2</sub>O và OH<sup>-</sup>.", "H<sub>2</sub>SO<sub>4</sub> và SO<sub>4</sub><sup>2-</sup>; H<sub>2</sub>O và OH<sup>-</sup>.", "HSO<sub>4</sub><sup>-</sup> và SO<sub>4</sub><sup>2-</sup>."], ans: 0, exp: "H<sub>2</sub>SO<sub>4</sub>/HSO<sub>4</sub><sup>-</sup> và H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O là các cặp acid – base liên hợp." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 12", q: "Để xác định nồng độ dung dịch HCl bằng phương pháp chuẩn độ acid - base, cho dung dịch HCl (chỉ thị phenolphthalein) phản ứng vừa đủ với", opts: ["dung dịch NaClO đã biết nồng độ.", "chất rắn Fe(OH)<sub>3</sub>.", "dung dịch NaOH đã biết nồng độ.", "chất rắn CaCO<sub>3</sub>."], ans: 2, exp: "Chuẩn độ HCl bằng dung dịch chuẩn NaOH." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 13", q: "Khi chuẩn độ, người ta thêm từ từ dung dịch đựng trong (1) vào dung dịch đựng trong bình tam giác. Dụng cụ cần điền vào (1) là", opts: ["bình định mức.", "burette.", "pipette.", "ống đong."], ans: 1, exp: "Dung dịch chuẩn được chứa trong burette." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 20", q: "So sánh pH của các dung dịch có cùng nồng độ 0,1 mol/L theo thứ tự giảm dần nào sau đây đúng?", opts: ["HCl &gt; H<sub>2</sub>SO<sub>4</sub> &gt; CH<sub>3</sub>COOH.", "H<sub>2</sub>SO<sub>4</sub> &gt; HCl &gt; CH<sub>3</sub>COOH.", "HCl &gt; CH<sub>3</sub>COOH &gt; H<sub>2</sub>SO<sub>4</sub>.", "CH<sub>3</sub>COOH &gt; HCl &gt; H<sub>2</sub>SO<sub>4</sub>."], ans: 3, exp: "[H<sup>+</sup>] giảm dần: H<sub>2</sub>SO<sub>4</sub> &gt; HCl &gt; CH<sub>3</sub>COOH nên pH giảm dần từ CH<sub>3</sub>COOH &gt; HCl &gt; H<sub>2</sub>SO<sub>4</sub>." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 21", q: "Một mẫu đất nông nghiệp đo được pH = 4,52. Để làm tăng độ pH của mẫu đất trên cần bón thêm hóa chất nào sau đây?", opts: ["(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.", "CaO.", "KCl.", "NH<sub>4</sub>NO<sub>3</sub>."], ans: 1, exp: "CaO có tính kiềm giúp khử chua và tăng pH của đất." },
+    { src: "Tài liệu 1 - C1, B2, P.I, Câu 22", q: "Thời điểm kết thúc chuẩn độ là khi nào?", opts: ["Khi các phản ứng chưa xảy ra hoàn toàn.", "Khi chất chỉ thị có sự thay đổi màu sắc đặc trưng mà ta quan sát được.", "Khi bắt đầu mở khóa burette.", "Khi dung dịch có pH = 7."], ans: 1, exp: "Thời điểm kết thúc chuẩn độ tương ứng với sự đổi màu đặc trưng của chất chỉ thị." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 18", q: "Ion nào sau đây thuộc loại trung tính theo thuyết Brønsted – Lowry?", opts: ["H<sub>2</sub>SO<sub>4</sub>.", "Na<sup>+</sup>.", "Fe<sup>3+</sup>.", "CO<sub>3</sub><sup>2-</sup>."], ans: 1, exp: "Na<sup>+</sup> không cho hay nhận proton trong nước nên trung tính." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 19", q: "Chất nào sau đây thuộc loại acid theo thuyết Brønsted – Lowry?", opts: ["H<sub>2</sub>SO<sub>4</sub>.", "Na<sup>+</sup>.", "SO<sub>4</sub><sup>2-</sup>.", "BaCl<sub>2</sub>."], ans: 0, exp: "H<sub>2</sub>SO<sub>4</sub> có thể nhường proton H<sup>+</sup>." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 20", q: "Chất nào sau đây là chất lưỡng tính?", opts: ["Na<sub>2</sub>CO<sub>3</sub>.", "K<sub>2</sub>SO<sub>4</sub>.", "KHCO<sub>3</sub>.", "BaCl<sub>2</sub>."], ans: 2, exp: "Ion HCO<sub>3</sub><sup>-</sup> vừa có thể cho H<sup>+</sup>, vừa có thể nhận H<sup>+</sup>." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 21", q: "Cho phenolphthalein vào dung dịch nào sau đây sẽ hóa hồng?", opts: ["Dung dịch NaCl.", "Dung dịch BaCl<sub>2</sub>.", "Dung dịch NaOH.", "Dung dịch HCl."], ans: 2, exp: "Dung dịch NaOH có môi trường base làm phenolphthalein hóa hồng." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Theo thuyết Brønsted – Lowry, base là chất", opts: ["nhường proton (H<sup>+</sup>).", "nhận proton (H<sup>+</sup>).", "phân li ra ion H<sup>+</sup>.", "làm quỳ tím hóa đỏ."], ans: 1, exp: "Base là chất nhận proton theo Brønsted – Lowry." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Dung dịch nào sau đây có pH &lt; 7 ở 25°C?", opts: ["Dung dịch NaOH.", "Dung dịch Na<sub>2</sub>CO<sub>3</sub>.", "Dung dịch NH<sub>4</sub>Cl.", "Dung dịch KCl."], ans: 2, exp: "NH<sub>4</sub><sup>+</sup> thủy phân tạo môi trường acid nhẹ (pH &lt; 7)." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Chất nào sau đây là chất điện li yếu?", opts: ["HCl.", "NaOH.", "CH<sub>3</sub>COOH.", "KCl."], ans: 2, exp: "CH<sub>3</sub>COOH là acid yếu nên điện li yếu." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Dung dịch Na<sub>2</sub>CO<sub>3</sub> có môi trường base là do ion nào bị thủy phân?", opts: ["Na<sup>+</sup>.", "CO<sub>3</sub><sup>2-</sup>.", "H<sup>+</sup>.", "OH<sup>-</sup>."], ans: 1, exp: "CO<sub>3</sub><sup>2-</sup> + H<sub>2</sub>O ⇌ HCO<sub>3</sub><sup>-</sup> + OH<sup>-</sup>." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Ở 25°C, tích số ion của nước K<sub>w</sub> bằng", opts: ["10<sup>-7</sup>.", "10<sup>-14</sup>.", "10<sup>7</sup>.", "7."], ans: 1, exp: "K<sub>w</sub> = [H<sup>+</sup>].[OH<sup>-</sup>] = 10<sup>-14</sup> ở 25°C." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Dịch vị dạ dày của người bình thường có khoảng pH khoảng", opts: ["1,5 – 3,5.", "5,5 – 7,0.", "7,35 – 7,45.", "8,0 – 9,0."], ans: 0, exp: "Dịch vị dạ dày có pH khoảng 1,5 – 3,5." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Dung dịch chất nào sau đây không dẫn điện?", opts: ["NaCl.", "NaOH.", "C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> (saccharose).", "HCl."], ans: 2, exp: "Saccharose không phân li ra ion trong nước." }
+  ],
+  p1_b6: [
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 1", q: "Khí cười (N<sub>2</sub>O) là chất gây nghiện, ảnh hưởng trực tiếp tới hệ tim mạch, thần kinh. Tên gọi của N<sub>2</sub>O là", opts: ["Nitrogen dioxide.", "Dinitrogen oxide.", "Nitrogen monoxide.", "Dinitrogen tetroxide."], ans: 1, exp: "N<sub>2</sub>O gọi là dinitrogen oxide." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 2", q: "Quá trình đốt cháy nhiên liệu và không khí trong động cơ khi đánh tia lửa điện sinh ra khí NO. Tên gọi của NO là", opts: ["ammonia.", "nitrogen dioxide.", "nitrogen monoxide.", "nitrogen."], ans: 2, exp: "NO là nitrogen monoxide." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 4", q: "Oxide của nitrogen được tạo thành khi nguyên tố nitrogen trong nhiên liệu hoặc sinh khối kết hợp với oxygen dư thừa trong không khí được gọi là", opts: ["NO<sub>x</sub> tức thời.", "NO<sub>x</sub> nhiệt.", "NO<sub>x</sub> nhiên liệu.", "NO<sub>x</sub> tự nhiên."], ans: 2, exp: "Đó là NO<sub>x</sub> nhiên liệu." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 5", q: "Các oxide của nitrogen không được tạo thành trong trường hợp nào sau đây?", opts: ["Núi lửa phun trào.", "Đốt cháy các nhiên liệu hóa thạch.", "Mưa dông, sấm sét.", "Xả thải nước thải công nghiệp chưa qua xử lí."], ans: 3, exp: "Nước thải không trực tiếp sinh ra khí NO<sub>x</sub>." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 6", q: "Biện pháp nào sau đây làm giảm tác hại của mưa acid đối với thực vật, vật nuôi và con người?", opts: ["Sử dụng nước mưa trong sinh hoạt hằng ngày.", "Tăng cường khai thác và chế biến dầu mỏ.", "Sử dụng nhiều than đá, dầu mỏ làm chất đốt.", "Xây dựng quy trình xử lí khí thải."], ans: 3, exp: "Xử lí khí thải giúp giảm phát thải SO<sub>2</sub> và NO<sub>x</sub> gây mưa acid." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 7", q: "Dựa vào cấu tạo phân tử nitric acid, phát biểu nào sau đây không đúng?", opts: ["Nitrogen có số oxi hóa +5, là số oxi hóa cao nhất của nitrogen.", "Liên kết O–H phân cực mạnh về phía nguyên tử hydrogen.", "Phân tử nitric acid có chứa một liên kết cho nhận.", "Phân tử nitric acid phân cực."], ans: 1, exp: "Liên kết O–H phân cực về phía oxygen (độ âm điện lớn hơn)." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 9", q: "Để điều chế được silver nitrate từ một mẫu silver tinh khiết, cần hòa tan mẫu silver vào dung dịch nào sau đây?", opts: ["Cu(NO<sub>3</sub>)<sub>2</sub>.", "HNO<sub>3</sub>.", "NaNO<sub>3</sub>.", "KNO<sub>3</sub>."], ans: 1, exp: "Ag tan trong HNO<sub>3</sub> tạo AgNO<sub>3</sub>." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 11", q: "Dãy gồm tất cả các chất khi tác dụng với HNO<sub>3</sub> thì HNO<sub>3</sub> chỉ thể hiện tính acid là", opts: ["CaCO<sub>3</sub>, Cu(OH)<sub>2</sub>, Fe(OH)<sub>2</sub>, FeO.", "CuO, NaOH, FeCO<sub>3</sub>, Fe<sub>2</sub>O<sub>3</sub>.", "Fe(OH)<sub>3</sub>, Na<sub>2</sub>CO<sub>3</sub>, Fe<sub>2</sub>O<sub>3</sub>, NH<sub>3</sub>.", "KOH, FeS, K<sub>2</sub>CO<sub>3</sub>, Cu(OH)<sub>2</sub>."], ans: 2, exp: "Trong Fe(OH)<sub>3</sub>, Na<sub>2</sub>CO<sub>3</sub>, Fe<sub>2</sub>O<sub>3</sub>, NH<sub>3</sub> không xảy ra phản ứng oxi hóa – khử." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 12", q: "Dãy gồm tất cả các chất khi tác dụng với HNO<sub>3</sub> đặc, nóng thì HNO<sub>3</sub> chỉ thể hiện tính oxi hoá là", opts: ["Mg, H<sub>2</sub>S, S, Fe<sub>3</sub>O<sub>4</sub>, Fe(OH)<sub>2</sub>.", "Al, FeCO<sub>3</sub>, HI, CaO, FeO.", "Cu, C, Fe<sub>2</sub>O<sub>3</sub>, Fe(OH)<sub>2</sub>, SO<sub>2</sub>.", "C, S, P."], ans: 3, exp: "C, S, P bị oxi hóa lên mức cao nhất tạo acid (CO<sub>2</sub>, H<sub>2</sub>SO<sub>4</sub>, H<sub>3</sub>PO<sub>4</sub>) nên HNO<sub>3</sub> chỉ đóng vai trò chất oxi hóa." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 13", q: "Cho kim loại Cu tác dụng với dung dịch HNO<sub>3</sub> đặc, nóng. Hiện tượng quan sát được là", opts: ["Khí không màu thoát ra, dung dịch chuyển sang màu xanh.", "Khí màu nâu đỏ thoát ra, dung dịch không màu.", "Khí màu nâu đỏ thoát ra, dung dịch chuyển sang màu xanh.", "Khí không màu thoát ra, dung dịch không màu."], ans: 2, exp: "Sinh khí NO<sub>2</sub> màu nâu đỏ và dung dịch Cu(NO<sub>3</sub>)<sub>2</sub> màu xanh lam." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 15", q: "Thí nghiệm với dung dịch HNO<sub>3</sub> thường sinh ra khí độc NO<sub>2</sub>. Để hạn chế khí NO<sub>2</sub> thoát ra, biện pháp hiệu quả nhất là nút ống nghiệm bằng", opts: ["bông khô.", "bông có tẩm nước.", "bông có tẩm nước vôi.", "bông có tẩm giấm ăn."], ans: 2, exp: "Nước vôi (Ca(OH)<sub>2</sub>) hấp thụ tốt khí NO<sub>2</sub>." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 16", q: "Hiện tượng phú dưỡng là do dư thừa chất dinh dưỡng, chủ yếu do hàm lượng các ion nào sau đây vượt quá mức cho phép?", opts: ["Sodium, potassium.", "Calcium, magnesium.", "Nitrate, phosphate.", "Chloride, sulfate."], ans: 2, exp: "Ion nitrate và phosphate dư thừa gây hiện tượng phú dưỡng." },
+    { src: "Tài liệu 1 - C2, B6, P.I, Câu 17", q: "Biện pháp nào trong chăn nuôi có thể áp dụng để ngăn chặn hiện tượng phú dưỡng?", opts: ["Thải chất thải vật nuôi xuống cống thoát nước.", "Thường xuyên rửa chuồng trại xả thẳng ra ao.", "Xây dựng bể chứa biogas.", "Xây các hầm rút."], ans: 2, exp: "Xây dựng bể biogas giúp xử lí chất thải chăn nuôi hiệu quả." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Kim loại nào sau đây bị thụ động hóa bởi HNO<sub>3</sub> đặc, nguội?", opts: ["Cu.", "Zn.", "Fe.", "Mg."], ans: 2, exp: "Al, Fe, Cr bị thụ động hóa trong HNO<sub>3</sub> đặc, nguội." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Nước cường toan có khả năng hòa tan vàng (Au) là hỗn hợp gồm HNO<sub>3</sub> đặc và", opts: ["HCl đặc.", "H<sub>2</sub>SO<sub>4</sub> đặc.", "H<sub>3</sub>PO<sub>4</sub> đặc.", "HF đặc."], ans: 0, exp: "Nước cường toan gồm 1 phần HNO<sub>3</sub> đặc và 3 phần HCl đặc." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Khí nào sau đây có màu nâu đỏ, gây ô nhiễm không khí?", opts: ["NO<sub>2</sub>.", "N<sub>2</sub>O.", "N<sub>2</sub>.", "NH<sub>3</sub>."], ans: 0, exp: "NO<sub>2</sub> là khí màu nâu đỏ." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Nước mưa acid có giá trị pH", opts: ["nhỏ hơn 5,6.", "lớn hơn 7.", "bằng 7.", "từ 6,5 đến 7."], ans: 0, exp: "Mưa acid có pH &lt; 5,6." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Trong phòng thí nghiệm, HNO<sub>3</sub> được điều chế từ tinh thể NaNO<sub>3</sub> và", opts: ["H<sub>2</sub>SO<sub>4</sub> đặc.", "HCl loãng.", "NaOH.", "Ba(OH)<sub>2</sub>."], ans: 0, exp: "NaNO<sub>3</sub>(r) + H<sub>2</sub>SO<sub>4</sub>(đặc) → HNO<sub>3</sub> + NaHSO<sub>4</sub>." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Hiện tượng phú dưỡng làm giảm lượng oxygen hòa tan trong nước gây chết sinh vật thủy sinh vì", opts: ["tảo phát triển quá mức rồi chết, phân hủy tiêu hao oxygen.", "nhiệt độ nước tăng đột ngột.", "nước bị nhiễm mặn nặng.", "độ pH tăng lên 14."], ans: 0, exp: "Quá trình phân hủy xác tảo tiêu tốn nhiều oxygen hòa tan." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Khi tiếp xúc với không khí, khí NO không màu nhanh chóng chuyển thành khí màu nâu đỏ là", opts: ["NO<sub>2</sub>.", "N<sub>2</sub>O.", "NH<sub>3</sub>.", "SO<sub>2</sub>."], ans: 0, exp: "2NO + O<sub>2</sub> → 2NO<sub>2</sub> (nâu đỏ)." }
+  ],
+  p1_b8: [
+    { src: "Tài liệu 1 - C2, B8, P.I, Câu 3", q: "Phản ứng hóa học nào sau đây là đúng?", opts: ["2Fe + 3H<sub>2</sub>SO<sub>4</sub>(loãng) → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3H<sub>2</sub>", "Cu + H<sub>2</sub>SO<sub>4</sub>(loãng) → CuSO<sub>4</sub> + H<sub>2</sub>", "2Al + 3H<sub>2</sub>SO<sub>4</sub>(loãng) → Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3H<sub>2</sub>", "Fe + H<sub>2</sub>SO<sub>4</sub>(đặc) → FeSO<sub>4</sub> + H<sub>2</sub>"], ans: 2, exp: "Al + H<sub>2</sub>SO<sub>4</sub> loãng tạo Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> và H<sub>2</sub>." },
+    { src: "Tài liệu 1 - C2, B8, P.I, Câu 4", q: "Trong công nghiệp sản xuất sulfuric acid, sulfur trioxide được hấp thụ vào dung dịch sulfuric acid đặc tạo thành những chất có công thức chung là", opts: ["H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>.", "H<sub>2</sub>SO<sub>4</sub>.", "H<sub>2</sub>SO<sub>4</sub>.nSO<sub>3</sub>.", "(SO<sub>3</sub>)<sub>n</sub>."], ans: 2, exp: "Oleum có công thức chung H<sub>2</sub>SO<sub>4</sub>.nSO<sub>3</sub>." },
+    { src: "Tài liệu 1 - C2, B8, P.I, Câu 5", q: "Phân biệt được dung dịch Na<sub>2</sub>SO<sub>4</sub> và NaCl bằng dung dịch nào sau đây?", opts: ["MgCl<sub>2</sub>.", "FeCl<sub>2</sub>.", "HCl.", "BaCl<sub>2</sub>."], ans: 3, exp: "BaCl<sub>2</sub> tạo kết tủa trắng BaSO<sub>4</sub> với Na<sub>2</sub>SO<sub>4</sub>." },
+    { src: "Tài liệu 1 - C2, B8, P.I, Câu 6", q: "Muối X không tan trong nước và các dung môi hữu cơ. Trong y học, X thường được dùng làm chất cản quang xét nghiệm X-quang đường tiêu hóa. Công thức của X là", opts: ["BaSO<sub>4</sub>.", "Na<sub>2</sub>SO<sub>4</sub>.", "K<sub>2</sub>SO<sub>4</sub>.", "MgSO<sub>4</sub>."], ans: 0, exp: "BaSO<sub>4</sub> không tan trong nước và acid dạ dày." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Khi pha loãng H<sub>2</sub>SO<sub>4</sub> đặc, thao tác đúng là", opts: ["rót từ từ acid đặc vào nước và khuấy đều.", "rót nhanh nước vào acid đặc.", "rót từ từ nước vào acid đặc.", "đun sôi acid đặc rồi thêm nước."], ans: 0, exp: "Rót từ từ acid đặc vào nước để đảm bảo an toàn." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Dung dịch H<sub>2</sub>SO<sub>4</sub> đặc, nóng có tính chất nào mà H<sub>2</sub>SO<sub>4</sub> loãng không có?", opts: ["Tính acid mạnh.", "Tính oxi hóa mạnh và tính háo nước.", "Tác dụng với kim loại đứng trước H.", "Tác dụng với base tạo muối và nước."], ans: 1, exp: "H<sub>2</sub>SO<sub>4</sub> đặc có tính oxi hóa mạnh và tính háo nước." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Khi nhỏ H<sub>2</sub>SO<sub>4</sub> đặc vào đường saccharose thấy đường hóa đen do H<sub>2</sub>SO<sub>4</sub> đặc", opts: ["có tính oxi hóa yếu.", "chiếm nước của hợp chất carbohydrate tạo carbon.", "có tính base.", "dễ bay hơi."], ans: 1, exp: "Tính háo nước của H<sub>2</sub>SO<sub>4</sub> đặc làm than hóa đường." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Chất xúc tác trong giai đoạn oxi hóa SO<sub>2</sub> thành SO<sub>3</sub> sản xuất H<sub>2</sub>SO<sub>4</sub> là", opts: ["V<sub>2</sub>O<sub>5</sub>.", "Fe.", "Cu.", "Ag."], ans: 0, exp: "Xúc tác vanadium(V) oxide (V<sub>2</sub>O<sub>5</sub>)." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Muối sulfate nào sau đây được dùng làm phân bón đạm nhưng không phù hợp bón cho đất chua?", opts: ["(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.", "BaSO<sub>4</sub>.", "CaSO<sub>4</sub>.", "Na<sub>2</sub>SO<sub>4</sub>."], ans: 0, exp: "(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> làm tăng độ chua của đất." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Công thức hóa học của thạch cao sống là", opts: ["CaSO<sub>4</sub>.2H<sub>2</sub>O.", "CaSO<sub>4</sub>.", "BaSO<sub>4</sub>.", "MgSO<sub>4</sub>."], ans: 0, exp: "Thạch cao sống là CaSO<sub>4</sub>.2H<sub>2</sub>O." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Kim loại nào sau đây phản ứng với H<sub>2</sub>SO<sub>4</sub> đặc, nóng nhưng không phản ứng với H<sub>2</sub>SO<sub>4</sub> loãng?", opts: ["Cu.", "Fe.", "Zn.", "Al."], ans: 0, exp: "Cu đứng sau H nên chỉ tác dụng với H<sub>2</sub>SO<sub>4</sub> đặc, nóng." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Khi bị H<sub>2</sub>SO<sub>4</sub> đặc bắn vào da, cần sơ cứu ban đầu bằng cách", opts: ["rửa sạch nhiều lần với nước sạch rồi đến cơ sở y tế.", "bôi ngay dung dịch NaOH đặc.", "lấy khăn khô lau nhẹ rồi tiếp tục làm việc.", "đắp muối ăn lên vết bỏng."], ans: 0, exp: "Rửa nhiều lần với nước sạch và đến cơ sở y tế." },
+    { src: "Nguồn mở rộng - SBT Hóa 11", q: "Ion SO<sub>4</sub><sup>2-</sup> trong dung dịch được nhận biết bằng thuốc thử chứa ion", opts: ["Ba<sup>2+</sup>.", "Na<sup>+</sup>.", "K<sup>+</sup>.", "NO<sub>3</sub><sup>-</sup>."], ans: 0, exp: "Ba<sup>2+</sup> + SO<sub>4</sub><sup>2-</sup> → BaSO<sub>4</sub>↓ trắng." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Phương pháp chủ yếu sản xuất sulfuric acid trong công nghiệp hiện nay là", opts: ["phương pháp tiếp xúc.", "phương pháp chưng cất.", "phương pháp kết tinh.", "phương pháp điện phân."], ans: 0, exp: "Sản xuất H<sub>2</sub>SO<sub>4</sub> trong công nghiệp bằng phương pháp tiếp xúc." }
+  ],
+  p1_b11: [
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 1", q: "Để tách biệt và tinh chế hợp chất hữu cơ ở dạng rắn ta dùng phương pháp nào?", opts: ["Kết tinh.", "Chiết.", "Sắc kí.", "Chưng cất."], ans: 0, exp: "Kết tinh dùng để tách và tinh chế chất rắn." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 3", q: "Phương pháp chiết dùng để tách biệt và tinh chế các chất", opts: ["lỏng có độ tan khác nhau (không trộn lẫn vào nhau).", "lỏng có nhiệt độ sôi khác nhau.", "rắn và rắn.", "khí và khí."], ans: 0, exp: "Chiết dựa vào sự phân bố chất tan giữa hai pha không hòa lẫn." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 4", q: "Ngâm rượu thuốc đã ứng dụng phương pháp tách biệt và tinh chế hợp chất hữu cơ nào sau đây?", opts: ["Kết tinh.", "Chiết.", "Sắc kí.", "Chưng cất."], ans: 1, exp: "Ngâm rượu thuốc là chiết lỏng – rắn." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 5", q: "Những ruộng muối từ nước biển đã ứng dụng phương pháp tách biệt và tinh chế nào sau đây?", opts: ["Kết tinh.", "Chiết.", "Sắc kí.", "Chưng cất."], ans: 0, exp: "Bay hơi nước biển để thu muối kết tinh." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 7", q: "Tách biệt các màu của sơn, mực in,... người ta dùng phương pháp nào sau đây?", opts: ["Kết tinh.", "Chiết.", "Sắc kí.", "Chưng cất."], ans: 2, exp: "Sắc kí tách các cấu tử màu dựa trên hấp phụ và hòa tan." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 8", q: "Nguyên tắc của phương pháp sắc kí là dựa trên khả năng", opts: ["hấp phụ và hoà tan chất.", "chất khí bay hơi khác chất lỏng.", "hoà tan của các chất rắn.", "tinh thể hóa ở nhiệt độ thấp."], ans: 0, exp: "Sắc kí dựa vào sự hấp phụ và hòa tan khác nhau." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 9", q: "Nếu không may làm đổ dầu ăn vào nước, ta dùng phương pháp nào để tách riêng dầu ăn ra khỏi nước?", opts: ["Kết tinh.", "Chiết.", "Sắc kí.", "Chưng cất."], ans: 1, exp: "Dầu ăn và nước không hòa lẫn nên tách bằng chiết." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 11", q: "Phương pháp chiết được dùng để tách chất trong hỗn hợp nào sau đây?", opts: ["Bột mì và nước.", "Nước và dầu ăn.", "Cát và nước.", "Nước và rượu."], ans: 1, exp: "Nước và dầu ăn phân lớp nên dùng chiết." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 14", q: "Chiết là phương pháp tách biệt dựa vào", opts: ["sự phân bố chất tan giữa hai pha không thể hoà lẫn vào nhau.", "sự phân bố chất tan giữa hai pha thể hoà lẫn vào nhau.", "sự thăng hoa của chất rắn.", "nhiệt độ nóng chảy."], ans: 0, exp: "Hai pha phải không hòa lẫn vào nhau." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 15", q: "Cho hỗn hợp các alkane lỏng: pentane (sôi 36°C), heptane (sôi 98°C), octane (sôi 126°C), nonane (sôi 151°C). Có thể tách riêng các chất đó bằng cách nào?", opts: ["Kết tinh.", "Chiết.", "Sắc kí.", "Chưng cất."], ans: 3, exp: "Các chất lỏng hòa tan có nhiệt độ sôi khác nhau tách bằng chưng cất." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 16", q: "Phương pháp kết tinh dùng để tách các chất có", opts: ["độ tan khác nhau.", "nhiệt độ sôi khác nhau.", "khối lượng riêng khác nhau.", "khối lượng phân tử khác nhau."], ans: 0, exp: "Kết tinh dựa vào độ tan khác nhau theo nhiệt độ." },
+    { src: "Tài liệu 1 - C3, B11, P.I, Câu 17", q: "Để tách tinh dầu sả trong công nghiệp người ta sử dụng phương pháp", opts: ["chưng cất bằng hơi nước và chiết tinh dầu ra khỏi hỗn hợp sản phẩm.", "kết tinh tinh dầu sả.", "sắc kí bản mỏng công nghiệp.", "lọc qua cát."], ans: 0, exp: "Chưng cất lôi cuốn hơi nước kết hợp chiết." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 KNTT", q: "Trong ống sinh hàn của bộ chưng cất, nước làm lạnh chảy từ", opts: ["dưới lên trên (ngược chiều hơi).", "trên xuống dưới.", "ngang qua giữa ống.", "bên ngoài bình cầu."], ans: 0, exp: "Nước chảy ngược chiều giúp ngưng tụ hiệu quả." },
+    { src: "Nguồn mở rộng - SGK Hóa 11 CTST", q: "Quá trình cô đặc dung dịch đường mía rồi làm nguội để thu đường cát là phương pháp", opts: ["kết tinh.", "chiết.", "chưng cất.", "sắc kí."], ans: 0, exp: "Đó là phương pháp kết tinh." }
+  ],
+
+  p2_b11: [
+    {
+      src: "Nguồn mở rộng - Bài 11 (Tách biệt & Tinh chế HCHC)",
+      q: "Phương pháp chưng cất được sử dụng để tách các chất lỏng có nhiệt độ sôi khác nhau.",
+      items: [
+        { text: "Chưng cất tách các chất lỏng dựa vào sự khác nhau về nhiệt độ sôi ở áp suất nhất định.", ans: true, exp: "Đúng." },
+        { text: "Khi chưng cất hỗn hợp ethanol (t<sub>s</sub> = 78,3°C) và nước (t<sub>s</sub> = 100°C), nước bay hơi ra trước.", ans: false, exp: "Sai. Ethanol có nhiệt độ sôi thấp hơn nên bay hơi trước." },
+        { text: "Nước làm lạnh đi vào ống sinh hàn từ đầu dưới và đi ra ở đầu trên.", ans: true, exp: "Đúng." },
+        { text: "Bầu nhiệt kế đặt ngang tầm nhánh của bình cầu có nhánh.", ans: true, exp: "Đúng." }
+      ]
+    },
+    {
+      src: "Nguồn mở rộng - Bài 11 (Tách biệt & Tinh chế HCHC)",
+      q: "Phương pháp chiết là phương pháp tách biệt dựa vào sự phân bố chất tan giữa hai pha không hòa lẫn.",
+      items: [
+        { text: "Dùng phễu chiết có thể tách hỗn hợp dầu ăn và nước.", ans: true, exp: "Đúng vì dầu ăn và nước không hòa lẫn." },
+        { text: "Khi chiết dầu ăn và nước, lớp dầu ăn nặng hơn nên chìm ở đáy phễu chiết.", ans: false, exp: "Sai. Dầu ăn nhẹ hơn nước nên nổi ở trên." },
+        { text: "Ngâm thảo dược với dung môi để lấy dịch chiết là chiết lỏng – rắn.", ans: true, exp: "Đúng." },
+        { text: "Dùng phễu chiết tách được ethanol ra khỏi dung dịch ethanol – nước hòa tan hoàn toàn.", ans: false, exp: "Sai. Ethanol tan vô hạn trong nước nên không phân lớp." }
+      ]
+    },
+    {
+      src: "Nguồn mở rộng - Bài 11 (Tách biệt & Tinh chế HCHC)",
+      q: "Xét các phương pháp kết tinh và sắc kí trong hóa học hữu cơ:",
+      items: [
+        { text: "Kết tinh thường dùng để tinh chế chất hữu cơ ở thể rắn.", ans: true, exp: "Đúng." },
+        { text: "Sắc kí dựa vào sự khác nhau về khả năng hấp phụ và hòa tan của các chất.", ans: true, exp: "Đúng." },
+        { text: "Trong kết tinh, chất rắn cần tinh chế nên tan ít ở nhiệt độ cao và tan rất nhiều ở nhiệt độ thấp.", ans: false, exp: "Sai. Cần tan tốt ở nhiệt độ cao và ít tan ở nhiệt độ thấp." },
+        { text: "Sắc kí có thể dùng để tách các chất có hàm lượng nhỏ trong hỗn hợp phức tạp.", ans: true, exp: "Đúng." }
+      ]
+    },
+    {
+      src: "Nguồn mở rộng - Bài 11 (Tách biệt & Tinh chế HCHC)",
+      q: "Các nhận định về ứng dụng thực tiễn của tách biệt và tinh chế hợp chất hữu cơ:",
+      items: [
+        { text: "Chưng cất phân đoạn được dùng trong chế biến dầu mỏ.", ans: true, exp: "Đúng." },
+        { text: "Tách tinh dầu từ thực vật thường dùng chưng cất lôi cuốn hơi nước kết hợp chiết.", ans: true, exp: "Đúng." },
+        { text: "Thu đường cát từ nước mía bằng cách làm bay hơi bớt nước rồi kết tinh là phương pháp chiết.", ans: false, exp: "Sai. Đó là phương pháp kết tinh." },
+        { text: "Các phương pháp tách biệt và tinh chế hợp chất hữu cơ chủ yếu dựa vào tính chất vật lí.", ans: true, exp: "Đúng." }
+      ]
+    },
+    {
+      src: "Nguồn mở rộng - Bài 11 (Tách biệt & Tinh chế HCHC)",
+      q: "Khi tinh chế hợp chất hữu cơ trong phòng thí nghiệm:",
+      items: [
+        { text: "Cần chọn phương pháp phù hợp với trạng thái và tính chất vật lí của hỗn hợp.", ans: true, exp: "Đúng." },
+        { text: "Lọc nóng giúp loại bỏ tạp chất rắn không tan khi kết tinh chất rắn.", ans: true, exp: "Đúng." },
+        { text: "Mọi hỗn hợp chất lỏng đều có thể tách triệt để bằng một lần chưng cất đơn giản.", ans: false, exp: "Sai. Một số hỗn hợp có nhiệt độ sôi gần nhau hoặc tạo hỗn hợp đẳng phí." },
+        { text: "Sắc kí bản mỏng và sắc kí cột đều là các kĩ thuật sắc kí phổ biến.", ans: true, exp: "Đúng." }
+      ]
+    }
+  ],
+  p2_b13: [
+    {
+      src: "Tài liệu 1 - C3, B13, P.II, Câu 1",
+      q: "Xét thuyết cấu tạo trong phân tử hợp chất hữu cơ:",
+      items: [
+        { text: "Trong phân tử hợp chất hữu cơ, các nguyên tử liên kết với nhau theo đúng hóa trị và thứ tự nhất định.", ans: true, exp: "Đúng." },
+        { text: "Hóa trị phổ biến: C (IV), N (III), O (II), H (I).", ans: true, exp: "Đúng." },
+        { text: "Mạch carbon chỉ gồm mạch hở không nhánh và mạch nhánh, không có mạch vòng.", ans: false, exp: "Sai. Có cả mạch vòng." },
+        { text: "Tính chất của các chất phụ thuộc vào thành phần phân tử và cấu tạo hóa học.", ans: true, exp: "Đúng." }
+      ]
+    },
+    {
+      src: "Tài liệu 1 - C3, B13, P.II, Câu 2",
+      q: "Công thức cấu tạo biểu diễn cách thức liên kết và thứ tự liên kết giữa các nguyên tử trong phân tử:",
+      items: [
+        { text: "Công thức cấu tạo đầy đủ biểu diễn tất cả các nguyên tử và liên kết.", ans: true, exp: "Đúng." },
+        { text: "Trong công thức cấu tạo thu gọn, nhóm nguyên tử liên kết với cùng nguyên tử C có thể viết gọn.", ans: true, exp: "Đúng." },
+        { text: "Công thức khung phân tử chỉ biểu diễn liên kết giữa các nguyên tử carbon và nhóm chức.", ans: true, exp: "Đúng." },
+        { text: "Một công thức phân tử chỉ có duy nhất một công thức cấu tạo.", ans: false, exp: "Sai. Có thể có nhiều đồng phân cấu tạo." }
+      ]
+    },
+    {
+      src: "Tài liệu 1 - C3, B13, P.II, Câu 3",
+      q: "Xét các phát biểu về đồng đẳng và đồng phân:",
+      items: [
+        { text: "Đồng phân cấu tạo là những chất có cấu tạo khác nhau nhưng cùng công thức phân tử.", ans: true, exp: "Đúng." },
+        { text: "Đồng phân lập thể có cùng công thức phân tử và công thức cấu tạo nhưng khác sự phân bố không gian.", ans: true, exp: "Đúng." },
+        { text: "Đồng đẳng là các chất có cấu tạo, tính chất tương tự nhau và hơn kém nhau một hay nhiều nhóm CH<sub>2</sub>.", ans: true, exp: "Đúng." },
+        { text: "Hai chất có thể vừa là đồng đẳng vừa là đồng phân của nhau.", ans: false, exp: "Sai. Đồng phân cùng CTPT, đồng đẳng khác CTPT." }
+      ]
+    },
+    {
+      src: "Tài liệu 1 - C3, B13, P.II, Câu 4",
+      q: "Cho ba công thức cấu tạo: (X) CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>; (Y) CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>; (Z) CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>.",
+      items: [
+        { text: "X, Y, Z là đồng phân vị trí mạch carbon của nhau.", ans: false, exp: "Sai. X, Y có CTPT C<sub>6</sub>H<sub>14</sub>; Z có CTPT C<sub>7</sub>H<sub>16</sub>." },
+        { text: "X là đồng đẳng của Y và Z; Y và Z là đồng phân cấu tạo.", ans: false, exp: "Sai. X và Y là đồng phân cấu tạo." },
+        { text: "X, Y, Z thuộc ba dãy đồng đẳng khác nhau.", ans: false, exp: "Sai. Cả ba cùng dãy đồng đẳng alkane." },
+        { text: "X và Y là đồng phân cấu tạo; Z là đồng đẳng của X và Y.", ans: true, exp: "Đúng." }
+      ]
+    },
+    {
+      src: "Tài liệu 1 - C3, B13, P.II, Câu 5",
+      q: "Hợp chất hữu cơ A có công thức đơn giản nhất là CH<sub>2</sub>O, phân tử khối bằng 60 (qua phổ MS).",
+      items: [
+        { text: "A chứa các nguyên tố C, H và O.", ans: true, exp: "Đúng." },
+        { text: "Công thức phân tử của A là C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>.", ans: true, exp: "Đúng. (30n = 60 → n = 2)." },
+        { text: "Nếu phổ IR có tín hiệu vùng C=O và O–H acid thì A có thể là CH<sub>3</sub>COOH.", ans: true, exp: "Đúng." },
+        { text: "A thuộc cùng dãy đồng đẳng với ethyl alcohol (CH<sub>3</sub>CH<sub>2</sub>OH).", ans: false, exp: "Sai. Khác nhóm chức." }
+      ]
+    },
+    {
+      src: "Tài liệu 1 - C3, B13, P.II, Câu 6",
+      q: "Thành phần phần trăm khối lượng của X gồm 85,71% C và 14,29% H; phổ MS cho phân tử khối 56.",
+      items: [
+        { text: "Công thức đơn giản nhất của X là CH<sub>2</sub>.", ans: true, exp: "Đúng." },
+        { text: "Công thức phân tử của X là C<sub>3</sub>H<sub>6</sub>.", ans: false, exp: "Sai. 14n = 56 → n = 4 → C<sub>4</sub>H<sub>8</sub>." },
+        { text: "Nếu X mạch hở không phân nhánh có thể là CH<sub>2</sub>=CH–CH<sub>2</sub>–CH<sub>3</sub>.", ans: true, exp: "Đúng." },
+        { text: "Nếu X mạch hở phân nhánh có thể là CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>3</sub>.", ans: false, exp: "Sai. Isobutane là C<sub>4</sub>H<sub>10</sub> (M = 58)." }
+      ]
+    }
+  ],
+
+  p3_b2: [
+    { src: "Tài liệu 1 - C1, B2, P.III, Câu 8", q: "Cần bao nhiêu gam NaOH để pha chế 250 mL dung dịch có pH = 12?", ans: ["0.1", "0,1"], exp: "[OH<sup>-</sup>] = 10<sup>-2</sup> M → n<sub>NaOH</sub> = 0,0025 mol → m = 0,1 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &gt; 7)", q: "Tính khối lượng KOH (gam) cần dùng để pha chế 500 mL dung dịch KOH có pH = 13.", ans: ["2.8", "2,8"], exp: "[OH<sup>-</sup>] = 0,1 M → n<sub>KOH</sub> = 0,05 mol → m = 2,8 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &gt; 7)", q: "Cần hòa tan bao nhiêu gam Ba(OH)<sub>2</sub> vào nước để được 2,0 lít dung dịch có pH = 12?", ans: ["1.71", "1,71"], exp: "[OH<sup>-</sup>] = 0,01 M → n<sub>OH-</sub> = 0,02 mol → n<sub>Ba(OH)2</sub> = 0,01 mol → m = 1,71 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &lt; 7)", q: "Tính khối lượng HCl (gam) cần dùng để pha chế 2,0 lít dung dịch HCl có pH = 2.", ans: ["0.73", "0,73"], exp: "[H<sup>+</sup>] = 0,01 M → n<sub>HCl</sub> = 0,02 mol → m = 0,73 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &lt; 7)", q: "Tính khối lượng H<sub>2</sub>SO<sub>4</sub> (gam) cần dùng để pha chế 500 mL dung dịch có pH = 1 (phân li hoàn toàn).", ans: ["2.45", "2,45"], exp: "[H<sup>+</sup>] = 0,1 M → n<sub>H+</sub> = 0,05 mol → n<sub>H2SO4</sub> = 0,025 mol → m = 2,45 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &gt; 7)", q: "Cần bao nhiêu gam NaOH để pha chế 400 mL dung dịch có pH = 12,5? (Làm tròn đến hàng phần trăm).", ans: ["0.51", "0,51"], exp: "[OH<sup>-</sup>] = 10<sup>-1,5</sup> ≈ 0,03162 M → m = 0,4 × 0,03162 × 40 ≈ 0,51 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &lt; 7)", q: "Cần hòa tan bao nhiêu gam HCl vào nước để thu được 500 mL dung dịch HCl có pH = 1? (Làm tròn đến hàng phần trăm).", ans: ["1.83", "1,83"], exp: "[H<sup>+</sup>] = 0,1 M → n<sub>HCl</sub> = 0,05 mol → m = 1,825 ≈ 1,83 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &gt; 7)", q: "Cần bao nhiêu gam NaOH để pha chế 1,5 lít dung dịch có pH = 11?", ans: ["0.06", "0,06"], exp: "[OH<sup>-</sup>] = 10<sup>-3</sup> M → n<sub>NaOH</sub> = 0,0015 mol → m = 0,06 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &lt; 7)", q: "Tính khối lượng HNO<sub>3</sub> (gam) cần để pha chế 250 mL dung dịch HNO<sub>3</sub> có pH = 2? (Làm tròn đến hàng phần trăm).", ans: ["0.16", "0,16"], exp: "[H<sup>+</sup>] = 0,01 M → n<sub>HNO3</sub> = 0,0025 mol → m = 0,1575 ≈ 0,16 g." },
+    { src: "Nguồn mở rộng - Bài 2 (Pha chế pH &gt; 7)", q: "Cần bao nhiêu gam KOH để pha chế 200 mL dung dịch KOH có pH = 12? (Làm tròn đến hàng phần trăm).", ans: ["0.11", "0,11"], exp: "[OH<sup>-</sup>] = 0,01 M → n<sub>KOH</sub> = 0,002 mol → m = 0,112 ≈ 0,11 g." }
+  ],
+  p3_count: [
+    { src: "Tài liệu 1 - C2, B6, P.III, Câu 1", q: "Cho các khí: NO, NO<sub>2</sub>, SO<sub>2</sub>, N<sub>2</sub>O và N<sub>2</sub>. Có bao nhiêu khí góp phần gây mưa acid?", ans: ["3"], exp: "Gồm 3 khí: NO, NO<sub>2</sub>, SO<sub>2</sub>." },
+    { src: "Tài liệu 1 - C2, B6, P.III, Câu 2", q: "Cho HNO<sub>3</sub> tác dụng với: NH<sub>3</sub>, CuO, CaCO<sub>3</sub>, Ag và NaOH. Có bao nhiêu phản ứng trong đó HNO<sub>3</sub> đóng vai trò acid Brønsted?", ans: ["4"], exp: "Gồm 4 chất: NH<sub>3</sub>, CuO, CaCO<sub>3</sub>, NaOH." },
+    { src: "Tài liệu 1 - C2, B6, P.III, Câu 3", q: "Cho HNO<sub>3</sub> tác dụng với: Cu, Al<sub>2</sub>O<sub>3</sub>, NaHCO<sub>3</sub>, FeS và Ca(OH)<sub>2</sub>. Có bao nhiêu phản ứng trong đó HNO<sub>3</sub> là chất oxi hóa?", ans: ["2"], exp: "Gồm 2 phản ứng với Cu và FeS." },
+    { src: "Tài liệu 1 - C2, B7, P.III, Câu 2", q: "Cho các chất: Hg, O<sub>2</sub>, Al, F<sub>2</sub>, H<sub>2</sub>. Có bao nhiêu chất tác dụng với sulfur ở nhiệt độ thường?", ans: ["2"], exp: "Gồm Hg và F<sub>2</sub>." },
+    { src: "Tài liệu 1 - C2, B7, P.III, Câu 3", q: "Cho các phản ứng: (1) S + O<sub>2</sub> → SO<sub>2</sub>; (2) S + 3F<sub>2</sub> → SF<sub>6</sub>; (3) Hg + S → HgS; (4) H<sub>2</sub> + S → H<sub>2</sub>S; (5) S + 6HNO<sub>3</sub> → H<sub>2</sub>SO<sub>4</sub> + 6NO<sub>2</sub> + 2H<sub>2</sub>O. Có bao nhiêu phản ứng S đóng vai trò chất khử?", ans: ["3"], exp: "Gồm (1), (2), (5)." },
+    { src: "Tài liệu 1 - C2, B7, P.III, Câu 4", q: "Cho các khí: H<sub>2</sub>S, NO, NO<sub>2</sub>, SO<sub>2</sub> và N<sub>2</sub>. Có bao nhiêu khí gây ô nhiễm môi trường khi phát thải vào không khí?", ans: ["4"], exp: "Gồm H<sub>2</sub>S, NO, NO<sub>2</sub>, SO<sub>2</sub>." },
+    { src: "Tài liệu 1 - C2, B8, P.III, Câu 1", q: "Cho 5 nguyên tắc an toàn khi dùng H<sub>2</sub>SO<sub>4</sub> đặc: (1) Đồ bảo hộ; (2) Thao tác cẩn thận; (3) Không đặt chai acid lên miệng cốc khi rót; (4) Thu hồi acid thừa đúng quy định; (5) Không đổ nước vào acid đặc. Có bao nhiêu nguyên tắc đúng?", ans: ["5"], exp: "Cả 5 nguyên tắc đều đúng." },
+    { src: "Tài liệu 1 - C2, B8, P.III, Câu 2", q: "Cho các phản ứng: (1) 2KBr + 2H<sub>2</sub>SO<sub>4</sub>(đặc) → K<sub>2</sub>SO<sub>4</sub> + Br<sub>2</sub> + SO<sub>2</sub> + 2H<sub>2</sub>O; (2) Mg + 2H<sub>2</sub>SO<sub>4</sub> → MgSO<sub>4</sub> + SO<sub>2</sub> + 2H<sub>2</sub>O; (3) 2FeO + 4H<sub>2</sub>SO<sub>4</sub> → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + SO<sub>2</sub> + 4H<sub>2</sub>O; (4) 10FeSO<sub>4</sub> + 2KMnO<sub>4</sub> + 8H<sub>2</sub>SO<sub>4</sub> → 5Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + K<sub>2</sub>SO<sub>4</sub> + 2MnSO<sub>4</sub> + 8H<sub>2</sub>O; (5) 2Cu + O<sub>2</sub> + 2H<sub>2</sub>SO<sub>4</sub> → 2CuSO<sub>4</sub> + 2H<sub>2</sub>O. Có bao nhiêu phản ứng H<sub>2</sub>SO<sub>4</sub> là chất oxi hóa?", ans: ["3"], exp: "Gồm (1), (2), (3)." },
+    { src: "Tài liệu 1 - C2, B8, P.III, Câu 3", q: "Cho dãy: Fe<sub>3</sub>O<sub>4</sub>, CaF<sub>2</sub>, Al<sub>2</sub>O<sub>3</sub>, CO<sub>2</sub>, S, P, FeCO<sub>3</sub> và NH<sub>3</sub>. Có bao nhiêu chất bị oxi hoá bởi H<sub>2</sub>SO<sub>4</sub> đặc, nóng?", ans: ["4"], exp: "Gồm Fe<sub>3</sub>O<sub>4</sub>, S, P, FeCO<sub>3</sub>." },
+    { src: "Tài liệu 1 - C2, B8, P.III, Câu 4", q: "Cho dãy: Cu, Fe<sub>2</sub>O<sub>3</sub>, C, Na<sub>2</sub>SO<sub>3</sub>, NaBr và Fe(OH)<sub>2</sub>. Có bao nhiêu chất tác dụng với H<sub>2</sub>SO<sub>4</sub> đặc, nóng sinh khí SO<sub>2</sub>?", ans: ["5"], exp: "Gồm Cu, C, Na<sub>2</sub>SO<sub>3</sub>, NaBr, Fe(OH)<sub>2</sub>." }
+  ],
+  p3_so2: [
+    { src: "Tài liệu 1 - C2, B7, P.III, Câu 6", q: "Mỗi ngày làng nghề đốt 12,8 kg sulfur tạo SO<sub>2</sub> (hiệu suất 80%). Trong 30 ngày, thể tích khí SO<sub>2</sub> (đkc) tạo thành là bao nhiêu m³? (Làm tròn đến hàng đơn vị).", ans: ["238"], exp: "0,4 × 24,79 × 0,8 × 30 = 237,984 ≈ 238 m³." },
+    { src: "Tài liệu 1 - C2, B7, P.III, Câu 7", q: "Nhà máy đốt 1200 tấn than/ngày chứa 1% sulfur, hiệu suất chuyển hóa thành SO<sub>2</sub> là 80%. Thể tích SO<sub>2</sub> (đkc) tối đa khuếch tán trong 1 ngày là bao nhiêu m³?", ans: ["7437"], exp: "n<sub>SO2</sub> = (12000/32) × 0,8 = 300 kmol → V = 300 × 24,79 = 7437 m³." },
+    { src: "Tài liệu 1 - C2, B8, P.III, Câu 8", q: "Đốt 16 kg sulfur tạo SO<sub>2</sub> (hiệu suất 80%). Có 20% lượng SO<sub>2</sub> bay vào khí quyển chuyển hóa hết thành H<sub>2</sub>SO<sub>4</sub> trong nước mưa. Khối lượng CaCO<sub>3</sub> bị ăn mòn tối đa là bao nhiêu kg?", ans: ["8"], exp: "n<sub>H2SO4</sub> = 0,5 × 0,8 × 0,2 = 0,08 kmol = 80 mol → m<sub>CaCO3</sub> = 8 kg." },
+    { src: "Nguồn mở rộng - Bài tập thực tế SO2", q: "Hấp thụ hoàn toàn 24,79 m³ khí SO<sub>2</sub> (đkc) vào dung dịch Ca(OH)<sub>2</sub> dư (tạo CaSO<sub>3</sub>). Khối lượng Ca(OH)<sub>2</sub> phản ứng là bao nhiêu kg?", ans: ["74"], exp: "n<sub>SO2</sub> = 1 kmol → m<sub>Ca(OH)2</sub> = 74 kg." },
+    { src: "Nguồn mở rộng - Bài tập thực tế SO2", q: "Đốt cháy hoàn toàn 4,8 tấn quặng pyrite (FeS<sub>2</sub>) chứa 75% FeS<sub>2</sub>, toàn bộ SO<sub>2</sub> dùng điều chế H<sub>2</sub>SO<sub>4</sub> với hiệu suất 90%. Khối lượng H<sub>2</sub>SO<sub>4</sub> thu được là bao nhiêu tấn? (Làm tròn đến hàng phần trăm).", ans: ["5.29", "5,29"], exp: "n<sub>FeS2</sub> = 3,6/120 = 0,03 triệu mol → n<sub>H2SO4</sub> = 0,06 × 0,9 = 0,054 → m = 5,292 ≈ 5,29 tấn." },
+    { src: "Nguồn mở rộng - Bài tập thực tế SO2", q: "Để thu được 49,58 m³ SO<sub>2</sub> (đkc) từ đốt sulfur với hiệu suất 80%, cần dùng bao nhiêu kg sulfur nguyên chất?", ans: ["80"], exp: "n<sub>S</sub> = (49,58/24,79) / 0,8 = 2,5 kmol → m<sub>S</sub> = 80 kg." },
+    { src: "Nguồn mở rộng - Bài tập thực tế SO2", q: "Đốt cháy 10 tấn dầu chứa 1,6% sulfur, giả thiết 100% sulfur chuyển thành SO<sub>2</sub>. Thể tích SO<sub>2</sub> (đkc) sinh ra là bao nhiêu m³? (Làm tròn đến hàng đơn vị).", ans: ["124"], exp: "n<sub>SO2</sub> = 160/32 = 5 kmol → V = 5 × 24,79 = 123,95 ≈ 124 m³." },
+    { src: "Nguồn mở rộng - Bài tập thực tế SO2", q: "Khử hoàn toàn 2,479 lít SO<sub>2</sub> (đkc) bằng dung dịch KMnO<sub>4</sub> 0,1M (5SO<sub>2</sub> + 2KMnO<sub>4</sub> + 2H<sub>2</sub>O → K<sub>2</sub>SO<sub>4</sub> + 2MnSO<sub>4</sub> + 2H<sub>2</sub>SO<sub>4</sub>). Thể tích KMnO<sub>4</sub> cần dùng là bao nhiêu mL?", ans: ["400"], exp: "n<sub>SO2</sub> = 0,1 mol → n<sub>KMnO4</sub> = 0,04 mol → V = 0,4 lít = 400 mL." },
+    { src: "Nguồn mở rộng - Bài tập thực tế SO2", q: "Đốt 3,2 kg sulfur tạo SO<sub>2</sub>, dẫn toàn bộ vào dung dịch NaOH dư thu được bao nhiêu kg Na<sub>2</sub>SO<sub>3</sub> (hiệu suất 100%)?", ans: ["12.6", "12,6"], exp: "n<sub>SO2</sub> = 0,1 kmol → m<sub>Na2SO3</sub> = 0,1 × 126 = 12,6 kg." },
+    { src: "Nguồn mở rộng - Bài tập thực tế SO2", q: "Đốt 6,4 kg sulfur với hiệu suất 75% thu được bao nhiêu m³ SO<sub>2</sub> (đkc)? (Làm tròn đến hàng phần trăm).", ans: ["3.72", "3,72", "371.85", "371,85"], exp: "n<sub>SO2</sub> = 0,2 × 0,75 = 0,15 kmol → V = 0,15 × 24,79 = 3,7185 ≈ 3,72 m³." }
+  ],
+  p3_org: [
+    { src: "Tài liệu 1 - C3, B12, P.III, Câu 5", q: "Vitamin C (ascorbic acid) chứa 40,92% C, 4,58% H và 54,50% O; phân tử khối M = 176. Tổng số nguyên tử trong một phân tử ascorbic acid bằng bao nhiêu?", ans: ["20"], exp: "CTPT C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> → Tổng nguyên tử = 6 + 8 + 6 = 20." },
+    { src: "Tài liệu 1 - C3, B12, P.III, Câu 6", q: "Nicotine chứa 74,07% C, 8,65% H và 17,28% N; peak ion [M<sup>+</sup>] trên phổ MS có m/z = 162. Tổng số nguyên tử trong một phân tử nicotine bằng bao nhiêu?", ans: ["26"], exp: "CTPT C<sub>10</sub>H<sub>14</sub>N<sub>2</sub> → Tổng nguyên tử = 10 + 14 + 2 = 26." },
+    { src: "Tài liệu 1 - C3, B12, P.III, Câu 7", q: "Caffeine chứa 49,48% C; 5,15% H; 16,49% O; 28,87% N; M = 194. Tổng số nguyên tử trong một phân tử caffeine bằng bao nhiêu?", ans: ["24"], exp: "CTPT C<sub>8</sub>H<sub>10</sub>O<sub>2</sub>N<sub>4</sub> → Tổng nguyên tử = 8 + 10 + 2 + 4 = 24." },
+    { src: "Tài liệu 1 - C3, B12, P.II, Câu 6", q: "Safrol có phân tử khối M = 162, chứa 74,07% C; 6,18% H và 19,75% O. Tổng số nguyên tử trong một phân tử safrol bằng bao nhiêu?", ans: ["22"], exp: "CTPT C<sub>10</sub>H<sub>10</sub>O<sub>2</sub> → Tổng nguyên tử = 10 + 10 + 2 = 22." },
+    { src: "Tài liệu 1 - C3, B12, P.I, Câu 10", q: "Hợp chất hữu cơ A chứa 32% C, 4% H và 64% O; một phân tử A có 6 nguyên tử oxygen. Số nguyên tử hydrogen trong một phân tử A là bao nhiêu?", ans: ["6"], exp: "CTĐGN C<sub>2</sub>H<sub>3</sub>O<sub>3</sub> → CTPT C<sub>4</sub>H<sub>6</sub>O<sub>6</sub> → Số H = 6." },
+    { src: "Nguồn mở rộng - Bài 12 (Lập CTPT HCHC)", q: "Eugenol chứa 73,17% C; 7,32% H và 19,51% O; phân tử khối M = 164. Tổng số nguyên tử trong phân tử eugenol là bao nhiêu?", ans: ["24"], exp: "CTPT C<sub>10</sub>H<sub>12</sub>O<sub>2</sub> → Tổng nguyên tử = 10 + 12 + 2 = 24." },
+    { src: "Nguồn mở rộng - Bài 12 (Lập CTPT HCHC)", q: "Menthol chứa 76,92% C; 12,82% H và 10,26% O; phân tử khối M = 156. Số nguyên tử carbon trong phân tử menthol là bao nhiêu?", ans: ["10"], exp: "CTPT C<sub>10</sub>H<sub>20</sub>O → Số nguyên tử C = 10." },
+    { src: "Nguồn mở rộng - Bài 12 (Lập CTPT HCHC)", q: "Đốt cháy hoàn toàn 4,6 gam hợp chất hữu cơ X thu được 8,8 gam CO<sub>2</sub> và 5,4 gam H<sub>2</sub>O; M<sub>X</sub> = 46. Tổng số nguyên tử trong phân tử X là bao nhiêu?", ans: ["9"], exp: "CTPT C<sub>2</sub>H<sub>6</sub>O → Tổng nguyên tử = 2 + 6 + 1 = 9." },
+    { src: "Nguồn mở rộng - Bài 12 (Lập CTPT HCHC)", q: "Lactic acid có công thức đơn giản nhất CH<sub>2</sub>O và phân tử khối M = 90. Tổng số nguyên tử trong một phân tử lactic acid là bao nhiêu?", ans: ["12"], exp: "CTPT C<sub>3</sub>H<sub>6</sub>O<sub>3</sub> → Tổng nguyên tử = 3 + 6 + 3 = 12." },
+    { src: "Nguồn mở rộng - Bài 12 (Lập CTPT HCHC)", q: "Isoamyl acetate chứa 64,62% C; 10,77% H và 24,61% O; phân tử khối M = 130. Tổng số nguyên tử trong phân tử là bao nhiêu?", ans: ["23"], exp: "CTPT C<sub>7</sub>H<sub>14</sub>O<sub>2</sub> → Tổng nguyên tử = 7 + 14 + 2 = 23." }
+  ]
+};
+
+/* 3. KHỞI TẠO 10 ĐỀ & THUẬT TOÁN ĐẢO CẤU TRÚC + LUẬT 5A - 7B - 5C - 7D */
+let EXAM_DATABASE = [];
+let activeExamData = null;
+let examIndexCurrent = 0;
+let isExamRunning = false;
+let monitoringActive = false; // Chỉ bật khi nhấp nút "Bắt đầu làm bài"
+let timeLeftSeconds = 50 * 60;
+let timerInterval = null;
+let isSubmitted = false;
+
+function pickDistinct(arr, count, offset) {
+  const res = [];
+  for (let i = 0; i < count; i++) {
+    res.push(arr[(offset + i) % arr.length]);
+  }
+  return res;
+}
+
+function buildDefault10Exams() {
+  const exams = [];
+  for (let e = 0; e < 10; e++) {
+    const p1 = [
+      ...pickDistinct(RAW_BANK.p1_b1, 4, e * 2),
+      ...pickDistinct(RAW_BANK.p1_b2, 6, e * 2),
+      ...pickDistinct(RAW_BANK.p1_b6, 6, e * 2),
+      ...pickDistinct(RAW_BANK.p1_b8, 4, e * 2),
+      ...pickDistinct(RAW_BANK.p1_b11, 4, e * 2)
+    ];
+    const p2 = [
+      ...pickDistinct(RAW_BANK.p2_b11, 2, e),
+      ...pickDistinct(RAW_BANK.p2_b13, 2, e)
+    ];
+    const p3 = [
+      ...pickDistinct(RAW_BANK.p3_b2, 2, e),
+      ...pickDistinct(RAW_BANK.p3_count, 2, e),
+      ...pickDistinct(RAW_BANK.p3_so2, 2, e),
+      ...pickDistinct(RAW_BANK.p3_org, 2, e)
+    ];
+    exams.push({
+      id: e,
+      title: `Đề kiểm tra định kỳ - Số ${String(e + 1).padStart(2, '0')}`,
+      p1: JSON.parse(JSON.stringify(p1)),
+      p2: JSON.parse(JSON.stringify(p2)),
+      p3: JSON.parse(JSON.stringify(p3))
+    });
+  }
+  return exams;
+}
+
+function loadDatabase() {
+  const saved = localStorage.getItem('DTD_CHEM11_EXAMS_V3');
+  if (saved) {
+    try {
+      EXAM_DATABASE = JSON.parse(saved);
+      return;
+    } catch (err) {}
+  }
+  EXAM_DATABASE = buildDefault10Exams();
+  localStorage.setItem('DTD_CHEM11_EXAMS_V3', JSON.stringify(EXAM_DATABASE));
+}
+
+function shuffleArray(array) {
+  const a = [...array];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function generateNonAdjacentAnswerPattern() {
+  const pool = [
+    0,0,0,0,0,
+    1,1,1,1,1,1,1,
+    2,2,2,2,2,
+    3,3,3,3,3,3,3
+  ];
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const arr = shuffleArray(pool);
+    let ok = true;
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] === arr[i - 1]) { ok = false; break; }
+    }
+    if (ok) return arr;
+  }
+  return [1,0,3,1,2,3,1,0,3,2,1,3,0,1,2,3,0,1,3,2,1,3,0,2];
+}
+
+function prepareDynamicExam(examObj) {
+  const cloned = JSON.parse(JSON.stringify(examObj));
+  cloned.p1 = shuffleArray(cloned.p1);
+  const pattern = generateNonAdjacentAnswerPattern();
+
+  cloned.p1.forEach((item, idx) => {
+    const correctText = item.opts[item.ans];
+    const wrongTexts = shuffleArray(item.opts.filter((_, i) => i !== item.ans));
+    const targetPos = pattern[idx];
+    const newOpts = [];
+    let w = 0;
+    for (let pos = 0; pos < 4; pos++) {
+      newOpts.push(pos === targetPos ? correctText : wrongTexts[w++]);
+    }
+    item.opts = newOpts;
+    item.ans = targetPos;
+  });
+
+  cloned.p2 = shuffleArray(cloned.p2);
+  cloned.p2.forEach(item => { item.items = shuffleArray(item.items); });
+  cloned.p3 = shuffleArray(cloned.p3);
+  return cloned;
+}
+
+/* 4. GIÁM SÁT CHỐNG GIAN LẬN (CHỈ HOẠT ĐỘNG KHI monitoringActive === true) */
+let initialViewportWidth = window.innerWidth;
+let initialViewportHeight = window.innerHeight;
+let isMobileInputFocused = false;
+
+document.addEventListener('focusin', (e) => {
+  if (monitoringActive && e.target && e.target.classList.contains('short-ans-input')) {
+    isMobileInputFocused = true;
+  }
+});
+document.addEventListener('focusout', (e) => {
+  if (monitoringActive && e.target && e.target.classList.contains('short-ans-input')) {
+    setTimeout(() => { isMobileInputFocused = false; }, 400);
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (monitoringActive && isExamRunning && !isSubmitted && document.hidden) {
+    submitExam("Thoát màn hình / chuyển tab khi đang làm bài.");
+  }
+});
+
+window.addEventListener('blur', () => {
+  if (monitoringActive && isExamRunning && !isSubmitted && !isMobileInputFocused) {
+    submitExam("Mất tiêu điểm màn hình thi (mở bong bóng chat / ứng dụng / AI tích hợp).");
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (!monitoringActive || !isExamRunning || isSubmitted) return;
+  const widthChanged = Math.abs(window.innerWidth - initialViewportWidth) > 60;
+  const heightShrunkWithoutKeyboard = !isMobileInputFocused && (initialViewportHeight - window.innerHeight > 160);
+  if (widthChanged || heightShrunkWithoutKeyboard) {
+    submitExam("Thay đổi kích thước cửa sổ bất thường / chia đôi màn hình.");
+  }
+});
+
+document.addEventListener('contextmenu', e => { if (monitoringActive && isExamRunning) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if (!monitoringActive || !isExamRunning) return;
+  if ((e.ctrlKey || e.metaKey) && ['c','v','u','s','p','f'].includes(e.key.toLowerCase())) e.preventDefault();
+  if (e.key === 'F12') e.preventDefault();
+});
+
+/* 5. LÀM BÀI, CHẤM ĐIỂM & LƯU ĐIỂM TRUNG BÌNH */
+function startExam() {
+  const name = document.getElementById('stuName').value.trim();
+  const id = document.getElementById('stuId').value.trim();
+  const cls = document.getElementById('stuClass').value.trim();
+  if (!name || !id || !cls) {
+    alert("Vui lòng nhập đầy đủ Tên, Mã học sinh và Lớp!");
+    return;
+  }
+  localStorage.setItem('DTD_STUDENT_INFO', JSON.stringify({ name, id, cls }));
+
+  examIndexCurrent = parseInt(document.getElementById('examSelect').value, 10);
+  activeExamData = prepareDynamicExam(EXAM_DATABASE[examIndexCurrent]);
+
+  // Chỉ bật chế độ giám sát và toàn màn hình ngay khi học sinh nhấp nút làm bài
+  isExamRunning = true;
+  isSubmitted = false;
+  monitoringActive = true;
+  timeLeftSeconds = 50 * 60;
+
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+  setTimeout(() => {
+    initialViewportWidth = window.innerWidth;
+    initialViewportHeight = window.innerHeight;
+  }, 600);
+
+  document.getElementById('setupScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('resultBanner').classList.add('hidden');
+  document.getElementById('btnSubmitExam').classList.remove('hidden');
+
+  document.getElementById('examHeaderInfo').innerText = `${activeExamData.title} - Hóa học 11`;
+  document.getElementById('studentHeaderInfo').innerText = `Học sinh: ${name} | Mã HS: ${id} | Lớp: ${cls}`;
+
+  renderExamQuestions(activeExamData, false);
+  startGuitarTrack(examIndexCurrent);
+  startCountdownTimer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startCountdownTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    timeLeftSeconds--;
+    updateTimerUI();
+    if (timeLeftSeconds <= 0) {
+      clearInterval(timerInterval);
+      submitExam("Hết thời gian làm bài 50 phút.");
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(timeLeftSeconds / 60)).padStart(2, '0');
+  const s = String(timeLeftSeconds % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').innerText = `${m}:${s}`;
+}
+
+function renderExamQuestions(exam, reviewMode, userAnswers = null) {
+  const container = document.getElementById('questionsContainer');
+  let html = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  const subLetters = ['a', 'b', 'c', 'd'];
+
+  html += `<div class="part-header">
+    <h2>PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (24 câu - 3,0 điểm)</h2>
+    <p>Mỗi câu chọn 1 đáp án đúng (0,125 điểm/câu).</p>
+  </div>`;
+
+  exam.p1.forEach((q, idx) => {
+    const uChoice = userAnswers ? userAnswers.p1[idx] : null;
+    html += `<div class="question-item">
+      <div class="q-title">Câu ${idx + 1}. ${q.q} <span class="q-source">[${q.src}]</span></div>
+      <div class="options-grid">`;
+    q.opts.forEach((optText, oIdx) => {
+      let cls = 'opt-label';
+      const checked = (uChoice === oIdx) ? 'checked' : '';
+      const disabled = reviewMode ? 'disabled' : '';
+      if (reviewMode) {
+        if (oIdx === q.ans) cls += ' correct-ans';
+        else if (uChoice === oIdx && uChoice !== q.ans) cls += ' wrong-ans';
+      }
+      html += `<label class="${cls}">
+        <input type="radio" name="p1_q${idx}" value="${oIdx}" ${checked} ${disabled} />
+        <span><strong>${letters[oIdx]}.</strong> ${optText}</span>
+      </label>`;
+    });
+    html += `</div>`;
+    if (reviewMode) {
+      html += `<div class="explanation"><strong>Đáp án đúng: ${letters[q.ans]}.</strong> ${q.exp}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="part-header">
+    <h2>PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI (4 câu - 4,0 điểm)</h2>
+    <p>Mỗi ý a, b, c, d chọn Đúng hoặc Sai. Thang điểm: 1 ý đúng = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.</p>
+  </div>`;
+
+  exam.p2.forEach((q, idx) => {
+    html += `<div class="question-item">
+      <div class="q-title">Câu ${idx + 1}. ${q.q} <span class="q-source">[${q.src}]</span></div>
+      <table class="tf-table">
+        <thead><tr><th>Nội dung phát biểu</th><th>Đúng</th><th>Sai</th></tr></thead>
+        <tbody>`;
+    q.items.forEach((sub, sIdx) => {
+      const uVal = userAnswers ? userAnswers.p2[idx][sIdx] : null;
+      const rowCls = reviewMode ? ((uVal === sub.ans) ? 'correct-ans' : 'wrong-ans') : '';
+      const disabled = reviewMode ? 'disabled' : '';
+      html += `<tr class="${rowCls}">
+        <td><strong>${subLetters[sIdx]})</strong> ${sub.text}</td>
+        <td class="tf-cell"><input type="radio" name="p2_q${idx}_s${sIdx}" value="true" ${uVal === true ? 'checked' : ''} ${disabled} /></td>
+        <td class="tf-cell"><input type="radio" name="p2_q${idx}_s${sIdx}" value="false" ${uVal === false ? 'checked' : ''} ${disabled} /></td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+    if (reviewMode) {
+      html += `<div class="explanation"><strong>Lời giải:</strong><ul style="margin:4px 0 0; padding-left:18px;">`;
+      q.items.forEach((sub, sIdx) => {
+        html += `<li><strong>${subLetters[sIdx]}) ${sub.ans ? 'Đúng' : 'Sai'}:</strong> ${sub.exp}</li>`;
+      });
+      html += `</ul></div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="part-header">
+    <h2>PHẦN III. TRẢ LỜI NGẮN (8 câu - 3,0 điểm)</h2>
+    <p>Nhập số tự nhiên hoặc số thập phân (chấp nhận dấu chấm "." hoặc dấu phẩy ","). Mỗi câu đúng được 0,375 điểm.</p>
+  </div>`;
+
+  exam.p3.forEach((q, idx) => {
+    const uStr = userAnswers ? (userAnswers.p3[idx] || '') : '';
+    let inputCls = 'short-ans-input';
+    if (reviewMode) {
+      inputCls += checkShortAnswer(uStr, q.ans) ? ' correct-ans' : ' wrong-ans';
+    }
+    html += `<div class="question-item">
+      <div class="q-title">Câu ${idx + 1}. ${q.q} <span class="q-source">[${q.src}]</span></div>
+      <div class="short-ans-wrap">
+        <label><strong>Nhập đáp số:</strong></label>
+        <input type="text" inputmode="decimal" class="${inputCls}" id="p3_q${idx}" value="${uStr}" placeholder="Nhập số..." ${reviewMode ? 'readonly' : ''} />
+      </div>`;
+    if (reviewMode) {
+      html += `<div class="explanation"><strong>Đáp án đúng: ${q.ans[0]}</strong>. ${q.exp}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function normalizeNumberString(str) {
+  if (!str) return '';
+  let s = str.trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (s.startsWith('+')) s = s.slice(1);
+  const num = parseFloat(s);
+  return !isNaN(num) ? String(num) : s;
+}
+
+function checkShortAnswer(userInput, validAnswers) {
+  const normUser = normalizeNumberString(userInput);
+  if (!normUser) return false;
+  return validAnswers.some(ans => normalizeNumberString(ans) === normUser);
+}
+
+function confirmSubmitExam() {
+  if (confirm("Bạn có chắc chắn muốn nộp bài không?")) submitExam("");
+}
+
+function submitExam(violationReason = "") {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isExamRunning = false;
+  monitoringActive = false;
+  clearInterval(timerInterval);
+  stopGuitarTrack();
+
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+
+  const userAnswers = { p1: [], p2: [], p3: [] };
+  let scoreP1 = 0, scoreP2 = 0, scoreP3 = 0;
+
+  activeExamData.p1.forEach((q, idx) => {
+    const checked = document.querySelector(`input[name="p1_q${idx}"]:checked`);
+    const val = checked ? parseInt(checked.value, 10) : null;
+    userAnswers.p1.push(val);
+    if (val === q.ans) scoreP1 += 0.125;
+  });
+
+  activeExamData.p2.forEach((q, idx) => {
+    const subAns = [];
+    let rightCount = 0;
+    q.items.forEach((sub, sIdx) => {
+      const checked = document.querySelector(`input[name="p2_q${idx}_s${sIdx}"]:checked`);
+      const val = checked ? (checked.value === 'true') : null;
+      subAns.push(val);
+      if (val === sub.ans) rightCount++;
+    });
+    userAnswers.p2.push(subAns);
+    if (rightCount === 1) scoreP2 += 0.1;
+    else if (rightCount === 2) scoreP2 += 0.25;
+    else if (rightCount === 3) scoreP2 += 0.5;
+    else if (rightCount === 4) scoreP2 += 1.0;
+  });
+
+  activeExamData.p3.forEach((q, idx) => {
+    const inp = document.getElementById(`p3_q${idx}`);
+    const val = inp ? inp.value.trim() : '';
+    userAnswers.p3.push(val);
+    if (checkShortAnswer(val, q.ans)) scoreP3 += 0.375;
+  });
+
+  const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+  const stuInfo = JSON.parse(localStorage.getItem('DTD_STUDENT_INFO') || '{}');
+  const history = JSON.parse(localStorage.getItem('DTD_EXAM_HISTORY_V3') || '[]');
+  history.unshift({
+    time: new Date().toLocaleString('vi-VN'),
+    stuName: stuInfo.name || 'Học sinh',
+    stuId: stuInfo.id || '',
+    stuClass: stuInfo.cls || '',
+    examTitle: activeExamData.title,
+    totalScore,
+    scoreP1: Number(scoreP1.toFixed(3)),
+    scoreP2: Number(scoreP2.toFixed(2)),
+    scoreP3: Number(scoreP3.toFixed(3)),
+    violation: violationReason,
+    examSnapshot: activeExamData,
+    userAnswers
+  });
+  localStorage.setItem('DTD_EXAM_HISTORY_V3', JSON.stringify(history));
+  const newAvg = updateAverageStats();
+
+  document.getElementById('btnSubmitExam').classList.add('hidden');
+  document.getElementById('resultBanner').classList.remove('hidden');
+  document.getElementById('violationNote').innerText = violationReason ? `⚠️ Nộp bài tự động: ${violationReason}` : '';
+  document.getElementById('resTotalScore').innerText = `${totalScore.toFixed(2)} / 10`;
+  document.getElementById('resDetailScore').innerText = `P1: ${scoreP1.toFixed(2)} | P2: ${scoreP2.toFixed(2)} | P3: ${scoreP3.toFixed(2)}`;
+  document.getElementById('resNewAvg').innerText = newAvg.toFixed(2);
+
+  renderExamQuestions(activeExamData, true, userAnswers);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateAverageStats() {
+  const history = JSON.parse(localStorage.getItem('DTD_EXAM_HISTORY_V3') || '[]');
+  if (!history.length) {
+    document.getElementById('avgScoreDisplay').innerText = '0.00';
+    document.getElementById('attemptCountDisplay').innerText = '0';
+    return 0;
+  }
+  const avg = history.reduce((sum, item) => sum + item.totalScore, 0) / history.length;
+  document.getElementById('avgScoreDisplay').innerText = avg.toFixed(2);
+  document.getElementById('attemptCountDisplay').innerText = history.length;
+  return avg;
+}
+
+function nextExam() {
+  const nextIdx = (examIndexCurrent + 1) % 10;
+  document.getElementById('examSelect').value = String(nextIdx);
+  onSelectExamChange();
+  startExam();
+}
+
+function returnToSetup() {
+  monitoringActive = false;
+  isExamRunning = false;
+  document.getElementById('examScreen').classList.add('hidden');
+  document.getElementById('setupScreen').classList.remove('hidden');
+  updateAverageStats();
+}
+
+/* 6. LỊCH SỬ LÀM BÀI */
+function openHistoryModal() {
+  if (monitoringActive && isExamRunning && !isSubmitted) {
+    alert("Không thể mở lịch sử khi đang làm bài!");
+    return;
+  }
+  const history = JSON.parse(localStorage.getItem('DTD_EXAM_HISTORY_V3') || '[]');
+  const box = document.getElementById('historyContent');
+  if (!history.length) {
+    box.innerHTML = `<p style="color:var(--muted);">Chưa có bài làm nào được lưu trên thiết bị này.</p>`;
+  } else {
+    const avg = (history.reduce((s, x) => s + x.totalScore, 0) / history.length).toFixed(2);
+    let html = `<div style="background:#eff6ff; padding:12px; border-radius:8px; margin-bottom:14px;">
+      <strong>Số đề đã làm:</strong> ${history.length} &nbsp;|&nbsp;
+      <strong>Điểm trung bình:</strong> <span style="color:var(--primary); font-weight:800;">${avg} / 10</span>
+    </div>`;
+    history.forEach((h, idx) => {
+      html += `<div class="card" style="padding:14px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>#${history.length - idx}. ${h.examTitle}</strong> — <span style="color:var(--success); font-weight:800;">${h.totalScore.toFixed(2)} điểm</span><br/>
+            <small style="color:var(--muted);">${h.stuName} (${h.stuId} - ${h.stuClass}) | ${h.time}</small>
+            ${h.violation ? `<br/><small style="color:var(--danger);">Vi phạm: ${h.violation}</small>` : ''}
+          </div>
+          <button class="btn-primary" onclick="reviewPastExam(${idx})">👁️ Xem lại đề đã làm</button>
+        </div>
+      </div>`;
+    });
+    box.innerHTML = html;
+  }
+  document.getElementById('historyModal').style.display = 'flex';
+}
+
+function reviewPastExam(idx) {
+  const history = JSON.parse(localStorage.getItem('DTD_EXAM_HISTORY_V3') || '[]');
+  const rec = history[idx];
+  if (!rec) return;
+  closeModal('historyModal');
+
+  monitoringActive = false;
+  isSubmitted = true;
+  isExamRunning = false;
+  document.getElementById('setupScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('btnSubmitExam').classList.add('hidden');
+  document.getElementById('resultBanner').classList.remove('hidden');
+
+  document.getElementById('examHeaderInfo').innerText = `[XEM LẠI] ${rec.examTitle}`;
+  document.getElementById('studentHeaderInfo').innerText = `${rec.stuName} | Lớp: ${rec.stuClass} | ${rec.time}`;
+  document.getElementById('timerDisplay').innerText = "ĐÃ NỘP";
+  document.getElementById('resTotalScore').innerText = `${rec.totalScore.toFixed(2)} / 10`;
+  document.getElementById('resDetailScore').innerText = `P1: ${rec.scoreP1} | P2: ${rec.scoreP2} | P3: ${rec.scoreP3}`;
+  document.getElementById('violationNote').innerText = rec.violation || '';
+
+  renderExamQuestions(rec.examSnapshot, true, rec.userAnswers);
+}
+
+/* 7. SETTING GIÁO VIÊN */
+function openTeacherModal() {
+  if (monitoringActive && isExamRunning && !isSubmitted) {
+    alert("Không thể mở Setting khi đang làm bài!");
+    return;
+  }
+  document.getElementById('teacherLoginBox').classList.remove('hidden');
+  document.getElementById('teacherPanelBox').classList.add('hidden');
+  document.getElementById('pinInput').value = '';
+  document.getElementById('teacherModal').style.display = 'flex';
+}
+
+function verifyTeacherPin() {
+  const currentPin = localStorage.getItem('DTD_TEACHER_PIN') || '123456';
+  if (document.getElementById('pinInput').value.trim() === currentPin) {
+    document.getElementById('teacherLoginBox').classList.add('hidden');
+    document.getElementById('teacherPanelBox').classList.remove('hidden');
+    loadQuestionToEditor();
+  } else {
+    alert("Sai mã PIN! (Mã mặc định: 123456)");
+  }
+}
+
+function changeTeacherPin() {
+  const np = document.getElementById('newPinInput').value.trim();
+  if (np.length < 4) {
+    alert("Mã PIN mới tối thiểu 4 ký tự!");
+    return;
+  }
+  localStorage.setItem('DTD_TEACHER_PIN', np);
+  document.getElementById('newPinInput').value = '';
+  alert("Đã cập nhật mã PIN thành công!");
+}
+
+function loadQuestionToEditor() {
+  const eIdx = parseInt(document.getElementById('editExamIdx').value, 10);
+  const part = document.getElementById('editPartIdx').value;
+  const qSel = document.getElementById('editQIdx');
+  const count = part === 'p1' ? 24 : (part === 'p2' ? 4 : 8);
+
+  if (qSel.options.length !== count) {
+    qSel.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.text = `Câu ${i + 1}`;
+      qSel.appendChild(opt);
+    }
+  }
+  const qIdx = parseInt(qSel.value || '0', 10);
+  const qObj = EXAM_DATABASE[eIdx][part][qIdx];
+  const fields = document.getElementById('editorFields');
+
+  if (part === 'p1') {
+    fields.innerHTML = `
+      <label>Nguồn:</label><input type="text" id="edSrc" value="${qObj.src}" style="margin-bottom:8px;" />
+      <label>Câu hỏi:</label><textarea id="edQ" rows="2" style="margin-bottom:8px;">${qObj.q}</textarea>
+      <div class="grid-2">
+        <div><label>A:</label><input type="text" id="edOpt0" value="${qObj.opts[0]}" /></div>
+        <div><label>B:</label><input type="text" id="edOpt1" value="${qObj.opts[1]}" /></div>
+        <div><label>C:</label><input type="text" id="edOpt2" value="${qObj.opts[2]}" /></div>
+        <div><label>D:</label><input type="text" id="edOpt3" value="${qObj.opts[3]}" /></div>
+      </div>
+      <label style="margin-top:8px; display:block;">Đáp án đúng:</label>
+      <select id="edAns"><option value="0" ${qObj.ans===0?'selected':''}>A</option><option value="1" ${qObj.ans===1?'selected':''}>B</option><option value="2" ${qObj.ans===2?'selected':''}>C</option><option value="3" ${qObj.ans===3?'selected':''}>D</option></select>
+      <label style="margin-top:8px; display:block;">Lời giải:</label><textarea id="edExp" rows="2">${qObj.exp}</textarea>
+    `;
+  } else if (part === 'p2') {
+    let subHtml = '';
+    qObj.items.forEach((it, i) => {
+      subHtml += `<div style="border:1px solid #e2e8f0; padding:8px; border-radius:6px; margin-top:6px;">
+        <label>Ý ${['a','b','c','d'][i]}:</label><input type="text" id="edSubTxt${i}" value="${it.text}" />
+        <label>Đáp án:</label><select id="edSubAns${i}"><option value="true" ${it.ans?'selected':''}>Đúng</option><option value="false" ${!it.ans?'selected':''}>Sai</option></select>
+        <label>Giải thích:</label><input type="text" id="edSubExp${i}" value="${it.exp}" />
+      </div>`;
+    });
+    fields.innerHTML = `
+      <label>Nguồn:</label><input type="text" id="edSrc" value="${qObj.src}" style="margin-bottom:8px;" />
+      <label>Dẫn đề:</label><textarea id="edQ" rows="2">${qObj.q}</textarea>
+      ${subHtml}
+    `;
+  } else {
+    fields.innerHTML = `
+      <label>Nguồn:</label><input type="text" id="edSrc" value="${qObj.src}" style="margin-bottom:8px;" />
+      <label>Câu hỏi:</label><textarea id="edQ" rows="2" style="margin-bottom:8px;">${qObj.q}</textarea>
+      <label>Đáp án chấp nhận (cách nhau bởi dấu ;):</label><input type="text" id="edShortAns" value="${qObj.ans.join(';')}" style="margin-bottom:8px;" />
+      <label>Lời giải:</label><textarea id="edExp" rows="2">${qObj.exp}</textarea>
+    `;
+  }
+}
+
+function saveEditedQuestion() {
+  const eIdx = parseInt(document.getElementById('editExamIdx').value, 10);
+  const part = document.getElementById('editPartIdx').value;
+  const qIdx = parseInt(document.getElementById('editQIdx').value, 10);
+  const qObj = EXAM_DATABASE[eIdx][part][qIdx];
+
+  qObj.src = document.getElementById('edSrc').value;
+  qObj.q = document.getElementById('edQ').value;
+
+  if (part === 'p1') {
+    qObj.opts = [
+      document.getElementById('edOpt0').value,
+      document.getElementById('edOpt1').value,
+      document.getElementById('edOpt2').value,
+      document.getElementById('edOpt3').value
+    ];
+    qObj.ans = parseInt(document.getElementById('edAns').value, 10);
+    qObj.exp = document.getElementById('edExp').value;
+  } else if (part === 'p2') {
+    for (let i = 0; i < 4; i++) {
+      qObj.items[i].text = document.getElementById(`edSubTxt${i}`).value;
+      qObj.items[i].ans = document.getElementById(`edSubAns${i}`).value === 'true';
+      qObj.items[i].exp = document.getElementById(`edSubExp${i}`).value;
+    }
+  } else {
+    qObj.ans = document.getElementById('edShortAns').value.split(';').map(s => s.trim()).filter(Boolean);
+    qObj.exp = document.getElementById('edExp').value;
+  }
+
+  localStorage.setItem('DTD_CHEM11_EXAMS_V3', JSON.stringify(EXAM_DATABASE));
+  alert("Đã lưu chỉnh sửa câu hỏi!");
+}
+
+function resetAllCustomExams() {
+  if (confirm("Khôi phục toàn bộ 10 đề về mặc định?")) {
+    EXAM_DATABASE = buildDefault10Exams();
+    localStorage.setItem('DTD_CHEM11_EXAMS_V3', JSON.stringify(EXAM_DATABASE));
+    loadQuestionToEditor();
+    alert("Đã khôi phục thành công!");
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  monitoringActive = false;
+  isExamRunning = false;
+  loadDatabase();
+  updateAverageStats();
+  const savedStu = JSON.parse(localStorage.getItem('DTD_STUDENT_INFO') || '{}');
+  if (savedStu.name) document.getElementById('stuName').value = savedStu.name;
+  if (savedStu.id) document.getElementById('stuId').value = savedStu.id;
+  if (savedStu.cls) document.getElementById('stuClass').value = savedStu.cls;
+});
+</script>
+</body>
+</html>
